@@ -28,12 +28,23 @@ class State:
                         self.grid[i][j] = 0
                         return self.grid
 
-    #move doesn't work
+    def numRegions(self):
+         count = 0
+         for i in range(5):
+                       for j in range(5):
+                            if self.grid[i][j] == 1:
+                                 count+=1
+         return count
 
+    def tester(self):
+        print(self)
+        print(self.numRegions())
+        self.move('M')
+        print('\n')
+        print(self)
+        print(self.numRegions())
+                  
 
 if __name__ == "__main__":
-    s1 = State([[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]])
-    print(s1)
-    s1.move('M')
-    print('\n')
-    print(s1)
+    sa = State([[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]])
+    sa.tester()
