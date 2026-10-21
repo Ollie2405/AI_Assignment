@@ -21,7 +21,19 @@ class State:
                 rows.append(str(self.grid[i]))
         return "\n".join(map(str,rows))
 
+    def move(self, tile):
+         for i in range(0,5):
+              for j in range(0,5):
+                   if(self.ref[i][j] == tile):
+                        self.grid[i][j] = 0
+                        return self.grid
+
+    #move doesn't work
+
 
 if __name__ == "__main__":
-    s1 = State([[1,2,3,4,5],[1,2,3,4,5],[1,2,3,4,5],[1,2,3,4,5],[1,2,3,4,5]])
+    s1 = State([[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]])
+    print(s1)
+    s1.move('M')
+    print('\n')
     print(s1)
