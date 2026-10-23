@@ -38,6 +38,27 @@ class State:
               if 0 <= nr < 5 and 0<= nc < 5:
                    result.append ((nr,nc))
          return result
+    #I use BFS: each unvisited active cell starts a new region, and BFS marks all connected cells as visited, so each region is counted once.
+    def spread(self,r,c,visited):
+         visited.add((r,c))
+         to_visit = [(r,c)]
+         while to_visit:
+              cr,cc = to_visit.pop(0)
+              for nr , nc in self.neighbours(cr , cc):
+                   if self.grid[nr][nc] > 0 and (nr, nc) not in visited:
+                        visited.add((nr, nc))
+                        to_visit.append((nr, nc))
+    def numRegions(self) -> int:
+         visited = set()
+         count = 0
+         for r in range(5):
+              for c in range(5):
+                   if self.grid[r][c]>0 and (r,c) not in visited:
+                        count +=1
+                        self.spread(r,c,visited)
+         return count 
+
+
     def move(self, tile):
          for i in range(0,5):
               for j in range(0,5):
@@ -45,25 +66,35 @@ class State:
                         self.grid[i][j] = 0
                         return self.grid
 
-    def numRegions(self):
+    """def numRegions(self):
          count = 0
          for i in range(5):
                        for j in range(5):
                             if self.grid[i][j] == 1:
                                  count+=1
          return count
-
+"""
     def tester(self):
-        print(self)
-        print(self.numRegions())
-        self.move('M')
-        print('\n')
-        print(self)
-        print(self.numRegions())
-                  
+               print(self)
+               print(self.numRegions())
+               self.move('M')
+               print('\n')
+               print(self)
+               print(self.numRegions())
+                    
 
 if __name__ == "__main__":
     sa = State([[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]])
+    s1 = State([[1, 1, 0, 0, 1],
+                [1, 1, 0, 0, 0],
+                [0, 0, 1, 1, 1],
+                [0, 0, 0, 1, 1],
+                [0, 0, 0, 0, 1]])
     print("neighbours for (0,0,)are :",sa.neighbours(0,0))
     print("neighbours for (4,3)are :",sa.neighbours(4,3))
+    print("regions in sa:", sa.numRegions()) 
+    print("neighbours for (0,0,)are :",s1.neighbours(0,0))
+    print("neighbours for (4,3)are :",s1.neighbours(4,3))
+    print("regions in sa:", s1.numRegions()) 
     sa.tester()
+    s1.tester()
