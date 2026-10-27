@@ -58,13 +58,34 @@ class State:
                         self.spread(r,c,visited)
          return count 
 
-
+# to prevent illegal moves: if the cell empty (0 ) or the letter not in the board
     def move(self, tile):
          for i in range(0,5):
               for j in range(0,5):
-                   if(self.ref[i][j] == tile):
-                        self.grid[i][j] = 0
-                        return self.grid
+                   if self.ref[i][j] == tile:
+                      if  self.grid[i][j] > 0:
+                          self.grid[i][j] -= 1
+                          return True
+                      return False
+         return False 
+                   
+ #A hinger is that cell when we romove it will increase the numbers of regions
+    def is_hinger(self,r,c):
+         if self.grid[r][c] != 1: # if its empty so its not hinger
+              return False
+         nrBefore = self.numRegions() # the number of regions before move
+         self.grid[r][c] = 0 # temprory empty it 
+         nrAfter = self.numRegions() # to count the number of regions after move
+         self.grid[r][c] = 1 # return the cell back 
+         return nrAfter > nrBefore # if the number of regions increase after move then its hinger
+    # to count the number of hingers
+    def numHingers(self):
+         count = 0
+         for r in range(5):
+              for c in range (5):
+                   if self.is_hinger(r,c):
+                        count += 1
+         return count
 
     """def numRegions(self):
          count = 0
@@ -75,12 +96,13 @@ class State:
          return count
 """
     def tester(self):
-               print(self)
-               print(self.numRegions())
-               self.move('M')
-               print('\n')
-               print(self)
-               print(self.numRegions())
+        print(self)
+        print(self.numRegions())
+        self.move('M')
+        print('\n')
+        print(self)
+        print(self.numRegions())
+              
                     
 
 if __name__ == "__main__":
@@ -93,8 +115,21 @@ if __name__ == "__main__":
     print("neighbours for (0,0,)are :",sa.neighbours(0,0))
     print("neighbours for (4,3)are :",sa.neighbours(4,3))
     print("regions in sa:", sa.numRegions()) 
+    print("regions in sa:", sa.numRegions()) 
+    print("the number of hingers  in sa is :", sa.numHingers())
     print("neighbours for (0,0,)are :",s1.neighbours(0,0))
     print("neighbours for (4,3)are :",s1.neighbours(4,3))
-    print("regions in sa:", s1.numRegions()) 
+    print("regions in s1:", s1.numRegions()) 
+    print("the number of hingers  in s1 is :", s1.numHingers())
+    s3 = State([[1, 1, 0, 0, 1],
+                [1, 1, 0, 0, 0],
+                [0, 0, 1, 1, 1],
+                [0, 0, 0, 1, 1],
+                [0, 0, 0, 0, 1]])
+    print("move C (empty cell):", s3.move('C'))    # expected: False
+    print("move Z (not a cell):", s3.move('Z'))    # expected: False
+    print("move M (has counter):", s3.move('M'))   # expected: True
+    print("cell M after move:", s3.grid[2][2])     # expected: 0
+    print("move M again:", s3.move('M'))           # expected: False (now empty)
     sa.tester()
     s1.tester()
