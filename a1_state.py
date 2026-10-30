@@ -100,57 +100,49 @@ class State:
     
 
 
-    def tester(self):
-        print(self)
-        print(self.numRegions())
-        self.move('M')
-        print('\n')
-        print(self)
-        print(self.numRegions())
-              
-                    
+def tester():
+    # a. sa represents State s1 from Figure 1.1
+     sa = State([[1, 1, 0, 0, 1],
+                    [1, 1, 0, 0, 0],
+                    [0, 0, 1, 1, 1],
+                    [0, 0, 0, 1, 1],
+                    [0, 0, 0, 0, 1]])
+     print(sa)
 
+     # b. additional tests
+     print("neighbours for (0,0) are :", sa.neighbours(0, 0))
+     print("neighbours for (4,3) are :", sa.neighbours(4, 3))
+     print("regions in s1:", sa.numRegions())
+     print("the number of hingers in s1 is :", sa.numHingers())
+     print("successors of s1 :", len(list(sa.successors())))
+     print(sa)   # must be unchanged after successors
+
+     # to test move on a separate copy, so sa is not changed
+     s3 = State([[1, 1, 0, 0, 1],
+                    [1, 1, 0, 0, 0],
+                    [0, 0, 1, 1, 1],
+                    [0, 0, 0, 1, 1],
+                    [0, 0, 0, 0, 1]])
+     print("move C (empty cell):", s3.move('C'))
+     print("move Z (not a cell):", s3.move('Z'))
+     print("move M (has counter):", s3.move('M'))
+     print("cell M after move:", s3.grid[2][2])
+     print("move M again:", s3.move('M'))
+
+     # to test on full and empty states
+     full = State([[1, 1, 1, 1, 1],
+                    [1, 1, 1, 1, 1],
+                    [1, 1, 1, 1, 1],
+                    [1, 1, 1, 1, 1],
+                    [1, 1, 1, 1, 1]])
+     print("regions in full state :", full.numRegions())
+     print("the number of hingers in full state is :", full.numHingers())
+     print("successors of full state :", len(list(full.successors())))
+     emp = State([[0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0],
+                    [0, 0, 0, 0, 0]])
+     print("successors of empty state :", len(list(emp.successors())))
 if __name__ == "__main__":
-    sa = State([[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]])
-    s1 = State([[1, 1, 0, 0, 1],
-                [1, 1, 0, 0, 0],
-                [0, 0, 1, 1, 1],
-                [0, 0, 0, 1, 1],
-                [0, 0, 0, 0, 1]])
-    print("neighbours for (0,0,)are :",sa.neighbours(0,0))
-    print("neighbours for (4,3)are :",sa.neighbours(4,3))
-    print("regions in sa:", sa.numRegions()) 
-    print("regions in sa:", sa.numRegions()) 
-    print("the number of hingers  in sa is :", sa.numHingers())
-    print("neighbours for (0,0,)are :",s1.neighbours(0,0))
-    print("neighbours for (4,3)are :",s1.neighbours(4,3))
-    print("regions in s1:", s1.numRegions()) 
-    print("the number of hingers  in s1 is :", s1.numHingers())
-    print("successors of s1 :",len(list(s1.successors())))
-    print(s1)
-    s3 = State([[1, 1, 0, 0, 1],
-                [1, 1, 0, 0, 0],
-                [0, 0, 1, 1, 1],
-                [0, 0, 0, 1, 1],
-                [0, 0, 0, 0, 1]])
-    print("move C (empty cell):", s3.move('C'))   
-    print("move Z (not a cell):", s3.move('Z'))  
-    print("move M (has counter):", s3.move('M'))  
-    print("cell M after move:", s3.grid[2][2])    
-    print("move M again:", s3.move('M'))    
-    #to test the successors method on full and empty state
-    full = State([[1, 1, 1, 1, 1],
-                [1, 1, 1, 1, 1],
-                [1, 1, 1, 1, 1],
-                [1, 1, 1, 1, 1],
-                [1, 1, 1, 1, 1]])
-    print("successors of full state :",len(list(full.successors())))
-    emp= State([[0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0]])
-    print("successors of empty state :",len(list(emp.successors())))
-           
-    sa.tester()
-    s1.tester() 
+        tester()
