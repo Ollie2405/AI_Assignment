@@ -68,6 +68,17 @@ class State:
                           return True
                       return False
          return False 
+# successors function to make a copy of the original board then find all the possible changes after each  move without change the origin board
+ # later the agent (minimax / alpha-beta) uses these states to compare moves and choose the best
+    def successors(self):
+        for r in range(5):
+             for c in range(5):
+                  if self.grid[r][c] > 0 :#to check if its an active cell so we can make a move 
+                       new_grid =[row.copy() for row in self.grid] #will make a copy of the board
+                       new_grid[r][c] -= 1 #will apply the move on the copy borad 
+                       yield State(new_grid) #make a generator with yield to save memory and it will give back the new state
+    
+    
                    
  #A hinger is that cell when we romove it will increase the numbers of regions
     def is_hinger(self,r,c):
@@ -86,15 +97,9 @@ class State:
                    if self.is_hinger(r,c):
                         count += 1
          return count
+    
 
-    """def numRegions(self):
-         count = 0
-         for i in range(5):
-                       for j in range(5):
-                            if self.grid[i][j] == 1:
-                                 count+=1
-         return count
-"""
+
     def tester(self):
         print(self)
         print(self.numRegions())
@@ -121,15 +126,31 @@ if __name__ == "__main__":
     print("neighbours for (4,3)are :",s1.neighbours(4,3))
     print("regions in s1:", s1.numRegions()) 
     print("the number of hingers  in s1 is :", s1.numHingers())
+    print("successors of s1 :",len(list(s1.successors())))
+    print(s1)
     s3 = State([[1, 1, 0, 0, 1],
                 [1, 1, 0, 0, 0],
                 [0, 0, 1, 1, 1],
                 [0, 0, 0, 1, 1],
                 [0, 0, 0, 0, 1]])
-    print("move C (empty cell):", s3.move('C'))    # expected: False
-    print("move Z (not a cell):", s3.move('Z'))    # expected: False
-    print("move M (has counter):", s3.move('M'))   # expected: True
-    print("cell M after move:", s3.grid[2][2])     # expected: 0
-    print("move M again:", s3.move('M'))           # expected: False (now empty)
+    print("move C (empty cell):", s3.move('C'))   
+    print("move Z (not a cell):", s3.move('Z'))  
+    print("move M (has counter):", s3.move('M'))  
+    print("cell M after move:", s3.grid[2][2])    
+    print("move M again:", s3.move('M'))    
+    #to test the successors method on full and empty state
+    full = State([[1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1]])
+    print("successors of full state :",len(list(full.successors())))
+    emp= State([[0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0]])
+    print("successors of empty state :",len(list(emp.successors())))
+           
     sa.tester()
-    s1.tester()
+    s1.tester() 
