@@ -76,7 +76,8 @@ class State:
                   if self.grid[r][c] > 0 :#to check if its an active cell so we can make a move 
                        new_grid =[row.copy() for row in self.grid] #will make a copy of the board
                        new_grid[r][c] -= 1 #will apply the move on the copy borad 
-                       yield State(new_grid) #make a generator with yield to save memory and it will give back the new state
+                    #    pos = self.ref[r][c]
+                       yield (State(new_grid), r, c) #make a generator with yield to save memory and it will give back the new state
     
     
                    
@@ -98,6 +99,21 @@ class State:
                         count += 1
          return count
     
+    def move_cost(self, r, c):
+          nbrs = self.neighbours(r, c)
+          cost = 0
+          
+          for nr, nc in nbrs:
+               if self.grid[nr][nc] > 0:
+                    cost = cost+1
+          
+          return cost
+    def move_bonus(self, r, c):
+          if self.is_hinger(r, c):
+               return 100
+          else:
+               return 0
+     
 
 
 def tester():
