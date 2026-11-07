@@ -31,7 +31,7 @@ class Agent:
         bestValue = -math.inf
         best_move = None
         
-        moves = list(state.successors())
+        moves = list(state.successors_with_moves())
         
         for new_state, r, c in moves:
             cost = state.move_cost(r,c)
@@ -51,7 +51,7 @@ class Agent:
             if value > bestValue:
                 bestValue = value
                 best_move = state.ref[r][c]
-            
+            alpha = max(alpha, bestValue)    # update what is guaranteed for me, so pruning works
         return best_move
 
     def alphabeta_helper(self,
@@ -65,7 +65,7 @@ class Agent:
         if depth == 0:
             return self.evaluate(maxScore, minScore)
         
-        sucessors = list(state.successors())
+        sucessors = list(state.successors_with_moves())
         
         if not sucessors :
             return self.evaluate(maxScore, minScore)
@@ -141,7 +141,6 @@ class Agent:
         
         else:
             return None
-    
     def tester(self):
         grid = [
             [1, 1, 0, 0, 0],
@@ -157,14 +156,13 @@ class Agent:
         print(state)
 
         print("Available moves:")
-        print(list(state.successors()))
+        print([state.ref[r][c] for new_state, r, c in state.successors_with_moves()])
 
         move = self.alphabeta(
             state,
             depth=4,
             alpha=-math.inf,
             beta=math.inf,
-            maximisingPlayer=True,
             minScore=100
         )
 
@@ -173,7 +171,7 @@ class Agent:
         if move is not None:
             print("Is legal:", move in [
                 state.ref[r][c]
-                for new_state, r, c in state.successors()
+                for new_state, r, c in state.successors_with_moves()
             ])
 
         return move

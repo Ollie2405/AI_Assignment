@@ -42,7 +42,7 @@ class State:
     def spread(self,r,c,visited):
          visited.add((r,c))
          to_visit = [(r,c)]
-         while to_visit:
+         while to_visit: #as long as its not empty
               cr,cc = to_visit.pop(0)
               for nr , nc in self.neighbours(cr , cc):
                    if self.grid[nr][nc] > 0 and (nr, nc) not in visited:
@@ -70,7 +70,7 @@ class State:
          return False 
 # successors function to make a copy of the original board then find all the possible changes after each  move without change the origin board
  # later the agent (minimax / alpha-beta) uses these states to compare moves and choose the best
-    def successors(self):
+    def successors_with_moves(self):
         for r in range(5):
              for c in range(5):
                   if self.grid[r][c] > 0 :#to check if its an active cell so we can make a move 
@@ -79,7 +79,13 @@ class State:
                     #    pos = self.ref[r][c]
                        yield (State(new_grid), r, c) #make a generator with yield to save memory and it will give back the new state
     
-    
+    def successors(self):
+        for r in range(5):
+            for c in range(5):
+                if self.grid[r][c] > 0:
+                    new_grid = [row.copy() for row in self.grid]
+                    new_grid[r][c] -= 1
+                    yield State(new_grid)
                    
  #A hinger is that cell when we romove it will increase the numbers of regions
     def is_hinger(self,r,c):
@@ -117,7 +123,6 @@ class State:
 
 
 def tester():
-    # a. sa represents State s1 from Figure 1.1
      sa = State([[1, 1, 0, 0, 1],
                     [1, 1, 0, 0, 0],
                     [0, 0, 1, 1, 1],
@@ -125,7 +130,6 @@ def tester():
                     [0, 0, 0, 0, 1]])
      print(sa)
 
-     # b. additional tests
      print("neighbours for (0,0) are :", sa.neighbours(0, 0))
      print("neighbours for (4,3) are :", sa.neighbours(4, 3))
      print("regions in s1:", sa.numRegions())
