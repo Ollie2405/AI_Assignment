@@ -18,9 +18,39 @@ class Agent:
     def __str__(self):
         return f'{self.name} is on mode {self.mode}'
     
-    def minimax(self):
-        # Algorithm
-        return None
+    def minimax(self, state, depth, isMaximizing, maxScore = 100, minScore = 0):
+
+        successors = list(state.successors_with_moves())
+        if depth == 0 or not successors:
+            return self.evaluate(maxScore, minScore), None
+
+        best_move = None
+
+        if isMaximizing:
+            bestValue = -math.inf
+            for new_state, r, c in successors:
+                cost = state.move_cost(r, c)
+                bonus = state.move_bonus(r, c)
+                successorScore = maxScore - cost + bonus
+                value, _ = self.minimax(new_state, depth - 1, False, successorScore, minScore)
+                
+                if value > bestValue:
+                    bestValue = value
+                    best_move = state.ref[r][c]
+            return bestValue, best_move
+
+        else:
+            bestValue = math.inf
+            for new_state, r, c in successors:
+                cost = state.move_cost(r, c)
+                bonus = state.move_bonus(r, c)
+                successorScore = minScore - cost + bonus
+                value, _ = self.minimax(new_state, depth - 1, True, maxScore, successorScore)
+                
+                if value < bestValue:
+                    bestValue = value
+                    best_move = state.ref[r][c]
+            return bestValue, best_move
     
     def evaluate(self, maxScore, minScore):
         difference = maxScore - minScore
@@ -134,7 +164,9 @@ class Agent:
             # Check board state
             # check possible moves
             # Make best possible choice depending on mode
-            return None
+
+            minimax_move = self.minimax(state, depth=4, isMaximizing=True)
+            return minimax_move[1]
             
         elif Mode == Mode.ALPHABETA:
             return None
@@ -166,10 +198,18 @@ class Agent:
             minScore=100
         )
 
-        print("Agent selected:", move)
+        print("Alpha Beta selected:", move)
+        
+        move = self.minimax(
+            state,
+            depth=4,
+            isMaximizing=True,
+        )
+        
+        print("Minimax selected:", move[1])
 
-        if move is not None:
-            print("Is legal:", move in [
+        if move[1] is not None:
+            print("Is legal:", move[1] in [
                 state.ref[r][c]
                 for new_state, r, c in state.successors_with_moves()
             ])
