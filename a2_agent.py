@@ -169,7 +169,7 @@ class Agent:
             return minimax_move[1]
             
         elif Mode == Mode.ALPHABETA:
-            return None
+                        return self.alphabeta(state, depth=4, alpha=-math.inf, beta=math.inf, minScore=100)
         
         else:
             return None
