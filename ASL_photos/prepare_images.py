@@ -28,12 +28,13 @@ for letter in LETTERS:
         img = img.convert("RGB")
 
         width, height = img.size
-        if width != height:                  # safety: crop the centre to a square if needed
-            print(f"⚠️  {path.name} is not square ({width}x{height}), centre-cropping it")
-            side = min(width, height)
-            left = (width - side) // 2
-            top = (height - side) // 2
-            img = img.crop((left, top, left + side, top + side))
+        if width != height:                  # make it square WITHOUT cutting the hand: add white borders
+            side = max(width, height)
+            background = img.getpixel((5, 5))      # colour near the top-left corner = the wall colour
+            img = ImageOps.pad(img, (side, side), color=background)
+
+
+
 
         img = img.resize((256, 256), Image.LANCZOS)
         new_name = f"{STUDENT_ID}_{letter}_{number}.jpg"
