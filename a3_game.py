@@ -44,7 +44,7 @@ def play(state, agentA, agentB):
         
         r, c = cell
         cost = state.move_cost(r, c)
-        bonus = state.move_bonus(r, c)
+        bonus = state.move_bonus(r, c) 
         state.move(move)
         scores[turn] = scores[turn] - cost + bonus
 
