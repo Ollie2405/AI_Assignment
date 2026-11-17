@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+ASL_photos/raw/
+ASL_photos/cropped/
+*.zip
