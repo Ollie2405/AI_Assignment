@@ -4,3 +4,4 @@ __pycache__/
 ASL_photos/raw/
 ASL_photos/cropped/
 *.zip
+.venv/
