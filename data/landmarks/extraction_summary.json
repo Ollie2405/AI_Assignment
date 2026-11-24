@@ -1,0 +1,313 @@
+{
+  "created": "2026-11-24T14:32:50",
+  "group": "D07",
+  "module": "CMP-7058A",
+  "total_images": 260,
+  "successful_detections": 259,
+  "failed_detections": 1,
+  "detection_rate": 0.9962,
+  "per_class": {
+    "A": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "B": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "C": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "D": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "E": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "F": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "G": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "H": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "I": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "J": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "K": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "L": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "M": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "N": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "O": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "P": {
+      "images": 10,
+      "success": 9,
+      "failed": 1
+    },
+    "Q": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "R": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "S": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "T": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "U": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "V": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "W": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "X": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "Y": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    },
+    "Z": {
+      "images": 10,
+      "success": 10,
+      "failed": 0
+    }
+  },
+  "class_distribution_all_images": {
+    "A": 10,
+    "B": 10,
+    "C": 10,
+    "D": 10,
+    "E": 10,
+    "F": 10,
+    "G": 10,
+    "H": 10,
+    "I": 10,
+    "J": 10,
+    "K": 10,
+    "L": 10,
+    "M": 10,
+    "N": 10,
+    "O": 10,
+    "P": 10,
+    "Q": 10,
+    "R": 10,
+    "S": 10,
+    "T": 10,
+    "U": 10,
+    "V": 10,
+    "W": 10,
+    "X": 10,
+    "Y": 10,
+    "Z": 10
+  },
+  "class_distribution_after_removing_failed": {
+    "A": 10,
+    "B": 10,
+    "C": 10,
+    "D": 10,
+    "E": 10,
+    "F": 10,
+    "G": 10,
+    "H": 10,
+    "I": 10,
+    "J": 10,
+    "K": 10,
+    "L": 10,
+    "M": 10,
+    "N": 10,
+    "O": 10,
+    "P": 9,
+    "Q": 10,
+    "R": 10,
+    "S": 10,
+    "T": 10,
+    "U": 10,
+    "V": 10,
+    "W": 10,
+    "X": 10,
+    "Y": 10,
+    "Z": 10
+  },
+  "classes_without_expected_count": {},
+  "failed_files": [
+    "P/100541060_P_2.jpg"
+  ],
+  "student_ids": [
+    "100541060"
+  ],
+  "handedness_reported": {
+    "Right": 258,
+    "Left": 1
+  },
+  "notes": [],
+  "ignored_in_dataset_folder": [
+    "processing_manifest.csv"
+  ],
+  "settings": {
+    "created": "2026-11-24T14:32:50",
+    "dataset": "C:\\Users\\BEAST\\Desktop\\AI_Assignment\\data\\ASL_PROCESSED",
+    "mediapipe_version": "1.2.3",
+    "python": "3.12.10",
+    "model": "C:\\Users\\BEAST\\Desktop\\AI_Assignment\\hand_landmarker.task",
+    "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "min_confidence": 0.5,
+    "detection_border": 0.5,
+    "layout": "interleaved",
+    "running_mode": "IMAGE",
+    "coordinates": "normalised image landmarks (x, y fraction of width/height; z relative to wrist)"
+  },
+  "feature_columns": [
+    "x0",
+    "y0",
+    "z0",
+    "x1",
+    "y1",
+    "z1",
+    "x2",
+    "y2",
+    "z2",
+    "x3",
+    "y3",
+    "z3",
+    "x4",
+    "y4",
+    "z4",
+    "x5",
+    "y5",
+    "z5",
+    "x6",
+    "y6",
+    "z6",
+    "x7",
+    "y7",
+    "z7",
+    "x8",
+    "y8",
+    "z8",
+    "x9",
+    "y9",
+    "z9",
+    "x10",
+    "y10",
+    "z10",
+    "x11",
+    "y11",
+    "z11",
+    "x12",
+    "y12",
+    "z12",
+    "x13",
+    "y13",
+    "z13",
+    "x14",
+    "y14",
+    "z14",
+    "x15",
+    "y15",
+    "z15",
+    "x16",
+    "y16",
+    "z16",
+    "x17",
+    "y17",
+    "z17",
+    "x18",
+    "y18",
+    "z18",
+    "x19",
+    "y19",
+    "z19",
+    "x20",
+    "y20",
+    "z20"
+  ],
+  "landmark_names": [
+    "WRIST",
+    "THUMB_CMC",
+    "THUMB_MCP",
+    "THUMB_IP",
+    "THUMB_TIP",
+    "INDEX_FINGER_MCP",
+    "INDEX_FINGER_PIP",
+    "INDEX_FINGER_DIP",
+    "INDEX_FINGER_TIP",
+    "MIDDLE_FINGER_MCP",
+    "MIDDLE_FINGER_PIP",
+    "MIDDLE_FINGER_DIP",
+    "MIDDLE_FINGER_TIP",
+    "RING_FINGER_MCP",
+    "RING_FINGER_PIP",
+    "RING_FINGER_DIP",
+    "RING_FINGER_TIP",
+    "PINKY_MCP",
+    "PINKY_PIP",
+    "PINKY_DIP",
+    "PINKY_TIP"
+  ]
+}
