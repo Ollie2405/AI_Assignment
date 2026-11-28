@@ -24,13 +24,13 @@ Put `landmark_extraction.py` in the repository root (`Desktop\AI_Assignment`), n
 
 ```powershell
 cd $HOME\Desktop\AI_Assignment
-python landmark_extraction.py
+python landmark_extraction.py --input ASL_photos/dataset
 ```
 
 Use the same Python you used for `auto_crop.py` / `prepare_asl_dataset.py`. If that was the environment in `D07_ASL_TOOL`, run:
 
 ```powershell
-..\D07_ASL_TOOL\.venv\Scripts\python.exe landmark_extraction.py
+..\D07_ASL_TOOL\.venv\Scripts\python.exe landmark_extraction.py --input ASL_photos/dataset 
 ```
 
 Options:
@@ -62,6 +62,13 @@ It takes about 15–30 seconds for 260 images.
 | `mediapipe_messages.txt` | MediaPipe's own technical log lines (normally ignorable) |
 
 Rerunning regenerates these files. The output is reproducible: the same images and settings give an identical CSV.
+
+On macOS (from the `AI_Assignment` folder):
+
+```bash
+source .venv/bin/activate
+python landmark_extraction.py --input ASL_photos/dataset
+```
 
 **Failed detections** are kept: all 63 values are `0.0` and `detection_status = failed`. Remove them in the Task 6 cleaning step, for example `df[df.detection_status == "success"]`. A file that can't be read at all is also kept as a failed row, with the reason in `extraction_details.csv`.
 
