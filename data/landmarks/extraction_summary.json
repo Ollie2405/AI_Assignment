@@ -1,220 +1,258 @@
 {
-  "created": "2026-11-24T14:32:50",
+  "created": "2026-11-28T22:06:36",
   "group": "D07",
   "module": "CMP-7058A",
-  "total_images": 260,
-  "successful_detections": 259,
-  "failed_detections": 1,
-  "detection_rate": 0.9962,
+  "total_images": 1043,
+  "successful_detections": 1037,
+  "failed_detections": 6,
+  "detection_rate": 0.9942,
   "per_class": {
     "A": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "B": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "C": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "D": {
-      "images": 10,
-      "success": 10,
+      "images": 41,
+      "success": 41,
       "failed": 0
     },
     "E": {
-      "images": 10,
-      "success": 10,
-      "failed": 0
+      "images": 40,
+      "success": 39,
+      "failed": 1
     },
     "F": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "G": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "H": {
-      "images": 10,
-      "success": 10,
+      "images": 41,
+      "success": 41,
       "failed": 0
     },
     "I": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "J": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "K": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "L": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "M": {
-      "images": 10,
-      "success": 10,
-      "failed": 0
+      "images": 40,
+      "success": 39,
+      "failed": 1
     },
     "N": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "O": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "P": {
-      "images": 10,
-      "success": 9,
-      "failed": 1
+      "images": 40,
+      "success": 38,
+      "failed": 2
     },
     "Q": {
-      "images": 10,
-      "success": 10,
+      "images": 39,
+      "success": 39,
       "failed": 0
     },
     "R": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "S": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "T": {
-      "images": 10,
-      "success": 10,
-      "failed": 0
+      "images": 40,
+      "success": 39,
+      "failed": 1
     },
     "U": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "V": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "W": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "X": {
-      "images": 10,
-      "success": 10,
-      "failed": 0
+      "images": 40,
+      "success": 39,
+      "failed": 1
     },
     "Y": {
-      "images": 10,
-      "success": 10,
+      "images": 40,
+      "success": 40,
       "failed": 0
     },
     "Z": {
-      "images": 10,
-      "success": 10,
+      "images": 42,
+      "success": 42,
       "failed": 0
     }
   },
   "class_distribution_all_images": {
-    "A": 10,
-    "B": 10,
-    "C": 10,
-    "D": 10,
-    "E": 10,
-    "F": 10,
-    "G": 10,
-    "H": 10,
-    "I": 10,
-    "J": 10,
-    "K": 10,
-    "L": 10,
-    "M": 10,
-    "N": 10,
-    "O": 10,
-    "P": 10,
-    "Q": 10,
-    "R": 10,
-    "S": 10,
-    "T": 10,
-    "U": 10,
-    "V": 10,
-    "W": 10,
-    "X": 10,
-    "Y": 10,
-    "Z": 10
+    "A": 40,
+    "B": 40,
+    "C": 40,
+    "D": 41,
+    "E": 40,
+    "F": 40,
+    "G": 40,
+    "H": 41,
+    "I": 40,
+    "J": 40,
+    "K": 40,
+    "L": 40,
+    "M": 40,
+    "N": 40,
+    "O": 40,
+    "P": 40,
+    "Q": 39,
+    "R": 40,
+    "S": 40,
+    "T": 40,
+    "U": 40,
+    "V": 40,
+    "W": 40,
+    "X": 40,
+    "Y": 40,
+    "Z": 42
   },
   "class_distribution_after_removing_failed": {
-    "A": 10,
-    "B": 10,
-    "C": 10,
-    "D": 10,
-    "E": 10,
-    "F": 10,
-    "G": 10,
-    "H": 10,
-    "I": 10,
-    "J": 10,
-    "K": 10,
-    "L": 10,
-    "M": 10,
-    "N": 10,
-    "O": 10,
-    "P": 9,
-    "Q": 10,
-    "R": 10,
-    "S": 10,
-    "T": 10,
-    "U": 10,
-    "V": 10,
-    "W": 10,
-    "X": 10,
-    "Y": 10,
-    "Z": 10
+    "A": 40,
+    "B": 40,
+    "C": 40,
+    "D": 41,
+    "E": 39,
+    "F": 40,
+    "G": 40,
+    "H": 41,
+    "I": 40,
+    "J": 40,
+    "K": 40,
+    "L": 40,
+    "M": 39,
+    "N": 40,
+    "O": 40,
+    "P": 38,
+    "Q": 39,
+    "R": 40,
+    "S": 40,
+    "T": 39,
+    "U": 40,
+    "V": 40,
+    "W": 40,
+    "X": 39,
+    "Y": 40,
+    "Z": 42
   },
-  "classes_without_expected_count": {},
+  "classes_without_expected_count": {
+    "A": 40,
+    "B": 40,
+    "C": 40,
+    "D": 41,
+    "E": 40,
+    "F": 40,
+    "G": 40,
+    "H": 41,
+    "I": 40,
+    "J": 40,
+    "K": 40,
+    "L": 40,
+    "M": 40,
+    "N": 40,
+    "O": 40,
+    "P": 40,
+    "Q": 39,
+    "R": 40,
+    "S": 40,
+    "T": 40,
+    "U": 40,
+    "V": 40,
+    "W": 40,
+    "X": 40,
+    "Y": 40,
+    "Z": 42
+  },
   "failed_files": [
-    "P/100541060_P_2.jpg"
+    "E/100440269_E_10.jpg",
+    "M/100440269_M_9.jpg",
+    "P/100429050_P_10.jpg",
+    "P/100541060_P_2.jpg",
+    "T/100440269_T_4.jpg",
+    "X/100440269_X_7.jpg"
   ],
   "student_ids": [
+    "100423557",
+    "100429050",
+    "100440269",
     "100541060"
   ],
   "handedness_reported": {
-    "Right": 258,
-    "Left": 1
+    "Right": 1022,
+    "Left": 15
   },
-  "notes": [],
+  "notes": [
+    "Z/100423557_Z_10.jpg: 2 hands detected; the largest was used",
+    "Z/100423557_Z_12.jpg: 2 hands detected; the largest was used"
+  ],
   "ignored_in_dataset_folder": [
-    "processing_manifest.csv"
+    ".DS_Store"
   ],
   "settings": {
-    "created": "2026-11-24T14:32:50",
-    "dataset": "C:\\Users\\BEAST\\Desktop\\AI_Assignment\\data\\ASL_PROCESSED",
+    "created": "2026-11-28T22:06:36",
+    "dataset": "/Users/doaalatefa/cw-AI/AI_Assignment/ASL_photos/dataset",
     "mediapipe_version": "1.2.3",
     "python": "3.12.10",
-    "model": "C:\\Users\\BEAST\\Desktop\\AI_Assignment\\hand_landmarker.task",
+    "model": "/Users/doaalatefa/cw-AI/AI_Assignment/hand_landmarker.task",
     "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
     "min_confidence": 0.5,
     "detection_border": 0.5,
