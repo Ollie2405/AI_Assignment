@@ -1,53 +1,64 @@
 MEDIAPIPE LANDMARK EXTRACTION SUMMARY
 ================================================================
-Module CMP-7058A   Group D07   Student ID(s) in data: 100541060
-Created: 2026-11-24T14:32:50
-Dataset: C:\Users\BEAST\Desktop\AI_Assignment\data\ASL_PROCESSED
+Module CMP-7058A   Group D07   Student ID(s) in data: 100423557, 100429050, 100440269, 100541060
+Created: 2026-11-28T22:06:36
+Dataset: /Users/doaalatefa/cw-AI/AI_Assignment/ASL_photos/dataset
 MediaPipe 1.2.3 (Tasks API, HandLandmarker), Python 3.12.10
-Model: C:\Users\BEAST\Desktop\AI_Assignment\hand_landmarker.task  (sha256 fbc2a30080c3c557...)
+Model: /Users/doaalatefa/cw-AI/AI_Assignment/hand_landmarker.task  (sha256 fbc2a30080c3c557...)
 Min. confidence 0.5, detection border 0.5, feature layout 'interleaved'
 
-Total images processed : 260
-Successful detections  : 259  (99.6%)
-Failed detections      : 1  (63 zeros, detection_status = failed; kept for Task 6 cleaning)
+Total images processed : 1043
+Successful detections  : 1037  (99.4%)
+Failed detections      : 6  (63 zeros, detection_status = failed; kept for Task 6 cleaning)
 
 Per-class detection counts / class distribution
 Letter | Images | Success | Failed
 -------+--------+---------+-------
-A      |     10 |      10 |      0
-B      |     10 |      10 |      0
-C      |     10 |      10 |      0
-D      |     10 |      10 |      0
-E      |     10 |      10 |      0
-F      |     10 |      10 |      0
-G      |     10 |      10 |      0
-H      |     10 |      10 |      0
-I      |     10 |      10 |      0
-J      |     10 |      10 |      0
-K      |     10 |      10 |      0
-L      |     10 |      10 |      0
-M      |     10 |      10 |      0
-N      |     10 |      10 |      0
-O      |     10 |      10 |      0
-P      |     10 |       9 |      1
-Q      |     10 |      10 |      0
-R      |     10 |      10 |      0
-S      |     10 |      10 |      0
-T      |     10 |      10 |      0
-U      |     10 |      10 |      0
-V      |     10 |      10 |      0
-W      |     10 |      10 |      0
-X      |     10 |      10 |      0
-Y      |     10 |      10 |      0
-Z      |     10 |      10 |      0
-Total  |    260 |     259 |      1
+A      |     40 |      40 |      0   <- expected 10
+B      |     40 |      40 |      0   <- expected 10
+C      |     40 |      40 |      0   <- expected 10
+D      |     41 |      41 |      0   <- expected 10
+E      |     40 |      39 |      1   <- expected 10
+F      |     40 |      40 |      0   <- expected 10
+G      |     40 |      40 |      0   <- expected 10
+H      |     41 |      41 |      0   <- expected 10
+I      |     40 |      40 |      0   <- expected 10
+J      |     40 |      40 |      0   <- expected 10
+K      |     40 |      40 |      0   <- expected 10
+L      |     40 |      40 |      0   <- expected 10
+M      |     40 |      39 |      1   <- expected 10
+N      |     40 |      40 |      0   <- expected 10
+O      |     40 |      40 |      0   <- expected 10
+P      |     40 |      38 |      2   <- expected 10
+Q      |     39 |      39 |      0   <- expected 10
+R      |     40 |      40 |      0   <- expected 10
+S      |     40 |      40 |      0   <- expected 10
+T      |     40 |      39 |      1   <- expected 10
+U      |     40 |      40 |      0   <- expected 10
+V      |     40 |      40 |      0   <- expected 10
+W      |     40 |      40 |      0   <- expected 10
+X      |     40 |      39 |      1   <- expected 10
+Y      |     40 |      40 |      0   <- expected 10
+Z      |     42 |      42 |      0   <- expected 10
+Total  |   1043 |    1037 |      6
 
 Failed detections:
+  E/100440269_E_10.jpg
+  M/100440269_M_9.jpg
+  P/100429050_P_10.jpg
   P/100541060_P_2.jpg
+  T/100440269_T_4.jpg
+  X/100440269_X_7.jpg
 
-Ignored (not an A-Z folder): processing_manifest.csv
+Classes without exactly 10 images: A=40, B=40, C=40, D=41, E=40, F=40, G=40, H=41, I=40, J=40, K=40, L=40, M=40, N=40, O=40, P=40, Q=39, R=40, S=40, T=40, U=40, V=40, W=40, X=40, Y=40, Z=42
 
-Handedness label reported by MediaPipe (information only; it depends on whether the image is mirrored): Left 1, Right 258
+Notes:
+  Z/100423557_Z_10.jpg: 2 hands detected; the largest was used
+  Z/100423557_Z_12.jpg: 2 hands detected; the largest was used
+
+Ignored (not an A-Z folder): .DS_Store
+
+Handedness label reported by MediaPipe (information only; it depends on whether the image is mirrored): Left 15, Right 1022
 
 Feature columns: x0, y0, z0, x1, y1, z1, ..., x20, y20, z20
 Landmark index -> name: 0 WRIST, 1 THUMB_CMC, 2 THUMB_MCP, 3 THUMB_IP, 4 THUMB_TIP, 5 INDEX_FINGER_MCP, 6 INDEX_FINGER_PIP, 7 INDEX_FINGER_DIP, 8 INDEX_FINGER_TIP, 9 MIDDLE_FINGER_MCP, 10 MIDDLE_FINGER_PIP, 11 MIDDLE_FINGER_DIP, 12 MIDDLE_FINGER_TIP, 13 RING_FINGER_MCP, 14 RING_FINGER_PIP, 15 RING_FINGER_DIP, 16 RING_FINGER_TIP, 17 PINKY_MCP, 18 PINKY_PIP, 19 PINKY_DIP, 20 PINKY_TIP
