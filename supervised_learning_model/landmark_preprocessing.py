@@ -110,25 +110,17 @@ for letter in sorted(df["label"].unique()):
             to_remove.append(i)                              # extreme: remove
         elif distance[i] > q3 + 1.5 * iqr:
             to_review.append(i)                              # unusual: keep, but look at it
-
 print(f"\nOutliers to review (kept): {len(to_review)}")
 for i in to_review:
     print(f"    {df.loc[i, 'filename']}  distance {distance[i]:.2f}")
-print(f"Extreme outliers removed: {len(to_remove)}")
-for i in to_remove:
-    print(f"    {df.loc[i, 'filename']}  distance {distance[i]:.2f}")
-
-df = df.drop(index=to_remove).reset_index(drop=True)
-print("After removing extreme outliers (rows, columns):", df.shape)
-
 
 # Manual review: flagged as extreme by the IQR rule, but the sign and the landmarks
-# look correct when checked in the overlay images, so they are kept
+# look correct in the overlay images, so they are kept
 KEEP_AFTER_REVIEW = {
-    "100423557_L_2.jpg",       # replace with the files you checked and found correct
+    "100423557_L_2.jpg",
+    "100423557_L_5.jpg",
     "100440269_I_9.jpg",
-    "100423557_L_5.jpg ",
-    "100429050_O_7.jpg ",
+    "100429050_O_7.jpg",
     "100423557_V_3.jpg",
 }
 kept_after_review = [i for i in to_remove if df.loc[i, "filename"] in KEEP_AFTER_REVIEW]
@@ -137,4 +129,9 @@ print(f"\nKept after manual review: {len(kept_after_review)}")
 for i in kept_after_review:
     print(f"    {df.loc[i, 'filename']}")
 
+print(f"Extreme outliers removed: {len(to_remove)}")
+for i in to_remove:
+    print(f"    {df.loc[i, 'filename']}  distance {distance[i]:.2f}")
 
+df = df.drop(index=to_remove).reset_index(drop=True)
+print("After removing extreme outliers (rows, columns):", df.shape)
