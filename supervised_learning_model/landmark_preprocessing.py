@@ -122,4 +122,19 @@ df = df.drop(index=to_remove).reset_index(drop=True)
 print("After removing extreme outliers (rows, columns):", df.shape)
 
 
-  
+# Manual review: flagged as extreme by the IQR rule, but the sign and the landmarks
+# look correct when checked in the overlay images, so they are kept
+KEEP_AFTER_REVIEW = {
+    "100423557_L_2.jpg",       # replace with the files you checked and found correct
+    "100440269_I_9.jpg",
+    "100423557_L_5.jpg ",
+    "100429050_O_7.jpg ",
+    "100423557_V_3.jpg",
+}
+kept_after_review = [i for i in to_remove if df.loc[i, "filename"] in KEEP_AFTER_REVIEW]
+to_remove = [i for i in to_remove if df.loc[i, "filename"] not in KEEP_AFTER_REVIEW]
+print(f"\nKept after manual review: {len(kept_after_review)}")
+for i in kept_after_review:
+    print(f"    {df.loc[i, 'filename']}")
+
+
