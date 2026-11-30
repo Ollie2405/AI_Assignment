@@ -73,6 +73,15 @@ def add_features(points):
     return features[0] if one_hand else features
 
 
+def prepare_features(raw_points):
+    """Raw MediaPipe landmarks for ONE hand, shape (21, 3) -> the 72 values the
+    classifiers use, in the same order as the columns of asl_landmarks_clean.csv.
+    Task 8 calls this on the live camera landmarks.
+    """
+    points = normalise_landmarks(raw_points)                        # (21, 3), wrist at 0, size 1
+    coordinates = points.reshape(-1)[3:]                            # drop x0, y0, z0 (always 0)
+    return np.concatenate([coordinates, add_features(points)])      # 60 + 12 = 72
+
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -188,6 +197,47 @@ def main():
         mean_gap = df.loc[df["label"] == letter, "index_middle"].mean()
         print(f"  mean index-middle distance for {letter}: {mean_gap:.3f}")
 
+
+
+        # ---- Step 6c: feature importance (Fisher score: between-letter / within-letter spread) ----
+    all_features = feature_cols + list(FEATURE_PAIRS)
+    overall_mean = df[all_features].mean()
+    between = pd.Series(0.0, index=all_features)
+    within = pd.Series(0.0, index=all_features)
+    for letter, group in df.groupby("label"):
+        letter_mean = group[all_features].mean()
+        between += len(group) * (letter_mean - overall_mean) ** 2   # how far each letter is from the rest
+        within += ((group[all_features] - letter_mean) ** 2).sum()   # how spread out each letter is
+    score = (between / within.replace(0, np.nan)).fillna(0).sort_values(ascending=False)
+
+    print("\nMost useful features (Fisher score):")
+    print(score.head(10).round(2).to_string())
+    print("\nLeast useful features:")
+    print(score.tail(5).round(2).to_string())
+
+    top = score.head(20)
+    colours = ["tab:orange" if name in FEATURE_PAIRS else "tab:blue" for name in top.index]
+    plt.figure(figsize=(12, 4))
+    plt.bar(top.index, top.values, color=colours)
+    plt.title("Top 20 features by Fisher score (orange = engineered distance features)")
+    plt.ylabel("Fisher score")
+    plt.xticks(rotation=60)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "feature_importance.png", dpi=120)
+    plt.close()
+
+        # ---- Step 6d: drop the wrist coordinates (always 0 after normalisation, score 0) ----
+    df = df.drop(columns=["x0", "y0", "z0"])
+    final_features = [c for c in df.columns if c[0] in "xyz" and c[1:].isdigit()] + list(FEATURE_PAIRS)
+    print("\nFinal number of features:", len(final_features))
+
+    # Check: prepare_features() on the RAW landmarks gives exactly the same row as the table
+    raw_table = pd.read_csv(CSV_PATH).set_index("filename")
+    name = df.loc[0, "filename"]
+    raw_hand = raw_table.loc[name, feature_cols].values.astype(float).reshape(21, 3)
+    same = np.allclose(prepare_features(raw_hand), df.loc[0, final_features].values.astype(float))
+    print(f"Check - prepare_features() matches the table for {name}: {same}")
+    
     # ---- Step 7: encode the labels (A -> 0, ..., Z -> 25) ----
     df["label_id"] = df["label"].map({letter: i for i, letter in enumerate(LETTERS)})
     print("\nLabel encoding: A ->", df.loc[df["label"] == "A", "label_id"].iloc[0],
