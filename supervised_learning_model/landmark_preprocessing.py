@@ -45,6 +45,33 @@ def normalise_landmarks(points):
     points = points / hand_size[:, None, None]
     return points[0] if one_hand else points
 
+# Extra features: distances between fingertips, which separate similar signs
+FEATURE_PAIRS = {
+    # (a) thumb tip -> other fingertips: where is the thumb? (A, S, T, M, N, O)
+    "thumb_index": (4, 8), "thumb_middle": (4, 12), "thumb_ring": (4, 16), "thumb_little": (4, 20),
+    # (b) neighbouring fingertips: together or apart? (U vs V, B)
+    "index_middle": (8, 12), "middle_ring": (12, 16), "ring_little": (16, 20),
+    # (c) wrist -> fingertips: is each finger extended or folded?
+    "wrist_thumb": (0, 4), "wrist_index": (0, 8), "wrist_middle": (0, 12),
+    "wrist_ring": (0, 16), "wrist_little": (0, 20),
+}
+
+
+def add_features(points):
+    """Distances between landmark pairs (x, y only), for NORMALISED landmarks.
+
+    points: shape (21, 3) for one hand or (n, 21, 3) for many.
+    Returns 12 values per hand, in the order of FEATURE_PAIRS.
+    """
+    points = np.asarray(points, dtype=float)
+    one_hand = points.ndim == 2
+    if one_hand:
+        points = points[None]
+    features = [np.linalg.norm(points[:, a, :2] - points[:, b, :2], axis=1)
+                for a, b in FEATURE_PAIRS.values()]
+    features = np.stack(features, axis=1)                           # (n, 12)
+    return features[0] if one_hand else features
+
 
 def main():
     FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -149,6 +176,17 @@ def main():
         print(f"    {df.loc[i, 'filename']}  distance {distance[i]:.2f}")
     df = df.drop(index=to_remove).reset_index(drop=True)
     print("After removing extreme outliers (rows, columns):", df.shape)
+
+        # ---- Step 6b: feature engineering (12 fingertip distances) ----
+    extra = add_features(df[feature_cols].values.reshape(-1, 21, 3))
+    for i, name in enumerate(FEATURE_PAIRS):
+        df[name] = extra[:, i]
+    print("\nAdded", len(FEATURE_PAIRS), "distance features:", ", ".join(FEATURE_PAIRS))
+
+    # Do they separate similar signs? (U = fingers together, V = fingers apart)
+    for letter in ["U", "V"]:
+        mean_gap = df.loc[df["label"] == letter, "index_middle"].mean()
+        print(f"  mean index-middle distance for {letter}: {mean_gap:.3f}")
 
     # ---- Step 7: encode the labels (A -> 0, ..., Z -> 25) ----
     df["label_id"] = df["label"].map({letter: i for i, letter in enumerate(LETTERS)})
