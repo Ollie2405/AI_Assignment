@@ -21,7 +21,7 @@ import pandas as pd
 
 # Directories
 BASE = Path(__file__).resolve().parent.parent
-INPUT_PATH = BASE / "data" / "landmarks" / "asl_landmarks_clean.csv"
+INPUT_PATH = BASE / "data" / "landmarks" / "asl_landmarks_step1.csv"
 OUTPUT_PATH = BASE / "data" / "landmarks" / "asl_landmarks_preprocessed.csv"
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -174,8 +174,7 @@ def main():
     # Drop the extreme outlier rows from the dataframe and reset index
     df = df.drop(index=to_remove).reset_index(drop=True)
 
-    # The wrist is always (0, 0, 0) after normalisation, so remove its columns.
-    df = df.drop(columns=["x0", "y0", "z0"])
+  
 
     # Encode A -> 0, ..., Z -> 25.
     df["label_id"] = df["label"].map(

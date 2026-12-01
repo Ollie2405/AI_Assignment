@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 # File paths
 BASE = Path(__file__).resolve().parent.parent
 CSV_PATH = BASE / "data" / "landmarks" / "asl_landmarks.csv"
-OUTPUT_PATH = BASE / "data" / "landmarks" / "asl_landmarks_clean.csv"
+OUTPUT_PATH = BASE / "data" / "landmarks" / "asl_landmarks_step1.csv"
 FIG_DIR = BASE / "data" / "preprocessing_figures"
 
 # Main method
