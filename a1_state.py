@@ -1,3 +1,10 @@
+'''
+Doaa Abulatifa - 100440269
+Matthew Chittock - 100429050
+Oliver Crisp - 100423557
+Arif Mohammed - 100541060
+'''
+
 # Tasks 1.1 to 1.8
 # The 8 directions around the cell
 Directions = [(-1,-1),(-1,0),(-1,1),
