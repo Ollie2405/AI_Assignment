@@ -1,3 +1,10 @@
+'''
+Doaa Abulatifa - 100440269
+Matthew Chittock - 100429050
+Oliver Crisp - 100423557
+Arif Mohammed - 100541060
+'''
+
 from enum import Enum
 import math
 import a1_state
