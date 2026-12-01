@@ -2,60 +2,88 @@ from enum import Enum
 import math
 import a1_state
 
+# Agent grid search setting
 class Mode(Enum):
 	MINIMAX='Minimax'
 	ALPHABETA='Alpha-beta'
 
+# Agent class
 class Agent:
+    # Parameters
     name = "D07"
     mode = Mode.ALPHABETA
     points = 100
-    
+
+    # Initialisation
     def __init__(self, name, mode):
         self.name = name
         self.mode = mode
 
+    # String method to return agent name and mode
     def __str__(self):
         return f'{self.name} is on mode {self.mode}'
-    
-    def minimax(self, state, depth, isMaximizing, maxScore = 100, minScore = 0):
 
+    # Min Max algorithm: Assumes maximising player and minimising player
+    # Algorithm looks ahead and makes the most optimal move assuming both players play optimally
+    def minimax(self, state, depth, isMaximizing, maxScore = 100, minScore = 0):
+        
+        # Get successors
         successors = list(state.successors_with_moves())
+        # When depth hits limit or no successors left, evaluates score
         if depth == 0 or not successors:
             return self.evaluate(maxScore, minScore), None
 
+        # Initialise base move
         best_move = None
 
+        # If maximising player
         if isMaximizing:
+            # set base value to minus infinite
             bestValue = -math.inf
-            for new_state, r, c in successors:
-                cost = state.move_cost(r, c)
-                bonus = state.move_bonus(r, c)
+            # Iterate through row and column in sucessor states
+            for new_state, row, column in successors:
+                # Calculate cost and bonus of move
+                cost = state.move_cost(row, column)
+                bonus = state.move_bonus(row, column)
+                # Get the successor score
                 successorScore = maxScore - cost + bonus
+
+                # Recursively call minimax algorithm
                 value, _ = self.minimax(new_state, depth - 1, False, successorScore, minScore)
-                
+
+                # If value is greater than best value then set best value to new value
                 if value > bestValue:
                     bestValue = value
-                    best_move = state.ref[r][c]
+                    # Get the move
+                    best_move = state.ref[row][column]
+                # Returns best value and best move
             return bestValue, best_move
 
         else:
+            # Perform Minimax but for the minimising player
+            # Uses math infinity instead of minus infinity
             bestValue = math.inf
-            for new_state, r, c in successors:
-                cost = state.move_cost(r, c)
-                bonus = state.move_bonus(r, c)
+            for new_state, row, column in successors:
+                cost = state.move_cost(row, column)
+                bonus = state.move_bonus(row, column)
                 successorScore = minScore - cost + bonus
                 value, _ = self.minimax(new_state, depth - 1, True, maxScore, successorScore)
                 
                 if value < bestValue:
                     bestValue = value
-                    best_move = state.ref[r][c]
+                    best_move = state.ref[row][column]
             return bestValue, best_move
     
+    '''
+        Helper function to evaluate scores
+        Calculates the difference between max score and min score
+        Returns the difference
+    '''
     def evaluate(self, maxScore, minScore):
         difference = maxScore - minScore
         return difference
 
+    # Alpha Beta algorithm: 
     def alphabeta(self, state, depth, alpha, beta, minScore):
         maxScore = 100
         bestValue = -math.inf
