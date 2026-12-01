@@ -163,6 +163,9 @@ def main():
     # Check that live preprocessing creates the same 72 values as this table
     raw_path = BASE / "data" / "landmarks" / "asl_landmarks.csv"
     raw_table = pd.read_csv(raw_path).set_index("filename")
+        # Drop the wrist coordinates: always 0 after normalisation (Fisher score 0)
+    df = df.drop(columns=["x0", "y0", "z0"])
+    coordinate_cols = [c for c in coordinate_cols if c not in ("x0", "y0", "z0")]
     final_features = coordinate_cols + list(FEATURE_PAIRS)
     sample_name = df.loc[0, "filename"]
     raw_hand = (
