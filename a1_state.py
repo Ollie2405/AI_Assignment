@@ -1,143 +1,198 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Hinger Project
+Coursework 001 for: CMP-7058A Artificial Intelligence
+
+Includes a State class for Task 1
+
+@author: D07 (100440269, 100429050, 100423557, and 100541060)
+@date:   21/10/2026
+"""
+
 # Tasks 1.1 to 1.8
-#The 8 directions around the cell
+# The 8 directions around the cell
 Directions = [(-1,-1),(-1,0),(-1,1),
-              (0,-1) ,       (0,1),
-              (1,-1) , (1,0),(1,1)]
+               (0,-1) ,       (0,1),
+               (1,-1) , (1,0),(1,1)]
 
 class State:
 
-    grid = None
+     grid = None
 
-    ref = [
-         ['A','B','C','D','E'],
-         ['F','G','H','I','J'],
-         ['K','L','M','N','O'],
-         ['P','Q','R','S','T'],
-         ['U','V','W','X','Y'],
-    ]
+     ref = [
+          ['A','B','C','D','E'],
+          ['F','G','H','I','J'],
+          ['K','L','M','N','O'],
+          ['P','Q','R','S','T'],
+          ['U','V','W','X','Y'],
+     ]
 
-    def __init__(self, grid):
-        self.grid = grid
+     def __init__(self, grid):
+          self.grid = grid
 
-    """def __str__(self) -> str:
-        rows = []
-        for i in range(0,5):
-                rows.append(str(self.grid[i]))
-        return "\n".join(map(str,rows))"""
-    def __str__(self) -> str:
-        # Return the board as text: one row per line, cells separated by spaces witout borders
-        rows = []
-        for row in self.grid: #instead of (range(0,5)) so we can reuse the code for any other board
-            rows.append(" ".join(str(c) for c in row))#no need for map
-        return "\n".join(rows)
-    def neighbours(self,r,c):
-         result = []
-         for dr,dc in Directions:
-              nr = dr + r
-              nc = dc + c
-              if 0 <= nr < 5 and 0<= nc < 5:
-                   result.append ((nr,nc))
-         return result
-    #I use BFS: each unvisited active cell starts a new region, and BFS marks all connected cells as visited, so each region is counted once.
-    def spread(self,r,c,visited):
-         visited.add((r,c))
-         to_visit = [(r,c)]
-         while to_visit: #as long as its not empty
-              cr,cc = to_visit.pop(0)
-              for nr , nc in self.neighbours(cr , cc):
-                   if self.grid[nr][nc] > 0 and (nr, nc) not in visited:
-                        visited.add((nr, nc))
-                        to_visit.append((nr, nc))
-    def numRegions(self) -> int:
-         visited = set()
-         count = 0
-         for r in range(5):
-              for c in range(5):
-                   if self.grid[r][c]>0 and (r,c) not in visited:
-                        count +=1
-                        self.spread(r,c,visited)
-         return count 
+     # Return the board as text: one row per line, cells separated by spaces witout borders
+     def __str__(self):
+          rows = []
+          # Iterate through rows in a configurable sized grid
+          for row in self.grid:
+               # Append row to string
+               rows.append(" ".join(str(column) for column in row))
+          return "\n".join(rows)
 
-# to prevent illegal moves: if the cell empty (0 ) or the letter not in the board
-    def move(self, tile):
-         for i in range(0,5):
-              for j in range(0,5):
-                   if self.ref[i][j] == tile:
-                      if  self.grid[i][j] > 0:
-                          self.grid[i][j] -= 1
-                          return True
-                      return False
-         return False 
-# successors function to make a copy of the original board then find all the possible changes after each  move without change the origin board
- # later the agent (minimax / alpha-beta) uses these states to compare moves and choose the best
-    def successors_with_moves(self):
-        for r in range(5):
-             for c in range(5):
-                  if self.grid[r][c] > 0 :#to check if its an active cell so we can make a move 
-                       new_grid =[row.copy() for row in self.grid] #will make a copy of the board
-                       new_grid[r][c] -= 1 #will apply the move on the copy borad 
-                    #    pos = self.ref[r][c]
-                       yield (State(new_grid), r, c) #make a generator with yield to save memory and it will give back the new state
-    
-    def successors(self):
-        for r in range(5):
-            for c in range(5):
-                if self.grid[r][c] > 0:
-                    new_grid = [row.copy() for row in self.grid]
-                    new_grid[r][c] -= 1
-                    yield State(new_grid)
+     # Return neighbouring cells
+     def neighbours(self, row, column):
+          result = []
+          # Iterate through potential directions
+          for delta_row, delta_column in Directions:
+               # Calculate Neighboruing cells 
+               new_row = delta_row + row
+               new_column = delta_column + column
+               # Validate against grid bounds
+               if 0 <= new_row < 5 and 0<= new_column < 5:
+                    # Append valid move
+                    result.append ((new_row,new_column))
+          return result
+
+     # BFS: each unvisited active cell starts a new region, and BFS marks all connected cells as visited, so each region is counted once.
+     def spread(self,row, column, visited):
+          visited.add((row,column))
+          to_visit = [(row, column)]
+          # Loop while list is not empty
+          while to_visit:
+               # Take next cell
+               current_row, current_column = to_visit.pop(0)
+               # Check adjacent neighbours
+               for new_row , new_column in self.neighbours(current_row , current_column):
+                    if self.grid[new_row][new_column] > 0 and (new_row, new_column) not in visited:
+                         # If region greater than zero (valid) 
+                         # Adds to visited appends to to_visit queue so its neighbours will be checked
+                         visited.add((new_row, new_column))
+                         to_visit.append((new_row, new_column))
+
+     # Counts and returns the number of unique regions (greater than 0) in a connected group of cells
+     def numRegions(self) -> int:
+          visited = set()
+          count = 0
+          # Iterate through the grid
+          for row in range(5):
+               for column in range(5):
+                    # Check if it is in vistied and is greater than zero
+                    if self.grid[row][column]>0 and (row, column) not in visited:
+                         count +=1
+                         # Calls BFS to check further cells
+                         self.spread(row, column, visited)
+          return count 
+
+     # to prevent illegal moves: if the cell is empty (0) or the letter is not on the board
+     # Returns true if the move is valid otherwise it returns false
+     def move(self, tile):
+          # Iterate through Grid
+          for row in range(0,5):
+               for column in range(0,5):
+                    # When it gets to the tile input
+                    if self.ref[row][column] == tile:
+                         # If it is valid return true
+                         if self.grid[row][column] > 0:
+                              # Set the tile to 0 / played tile
+                              self.grid[row][column] -= 1
+                              return True
+                         return False
+          return False
+      
+     # Successors function to make a copy of the original board then find all the possible changes after each move without changing the original board
+     # Later the agent (minimax / alpha-beta) uses these states to compare moves and choose the optimal move
+     def successors_with_moves(self):
+          # Iterate through board 
+          for row in range(5):
+               for column in range(5):
+                    # If cell is active
+                    if self.grid[row][column] > 0 : 
+                         # Copy the board
+                         new_grid =[row.copy() for row in self.grid]
+                         # Apply the move on the new board
+                         new_grid[row][column] -= 1  
+                         # Make a generator with yield to save memory and it will give back the new state
+                         yield (State(new_grid), row, column) 
+
+    # Similar function, which does not return the additional row and column on the board
+     def successors(self):
+          for row in range(5):
+               for column in range(5):
+                    if self.grid[row][column] > 0:
+                         new_grid = [row.copy() for row in self.grid]
+                         new_grid[row][column] -= 1
+                         yield State(new_grid)
                    
- #A hinger is that cell when we romove it will increase the numbers of regions
-    def is_hinger(self,r,c):
-         if self.grid[r][c] != 1: # if its empty so its not hinger
-              return False
-         nrBefore = self.numRegions() # the number of regions before move
-         self.grid[r][c] = 0 # temprory empty it 
-         nrAfter = self.numRegions() # to count the number of regions after move
-         self.grid[r][c] = 1 # return the cell back 
-         return nrAfter > nrBefore # if the number of regions increase after move then its hinger
-    # to count the number of hingers
-    def numHingers(self):
-         count = 0
-         for r in range(5):
-              for c in range (5):
-                   if self.is_hinger(r,c):
-                        count += 1
-         return count
+     # A hinger is a cell that when removed, increases the number of regions
+     def is_hinger(self, row, column):
+          # If it is empty then it is not a hinger
+          if self.grid[row][column] != 1: 
+               return False
+
+          # The number of regions before move
+          new_row_before = self.numRegions()
+          self.grid[row][column] = 0 # Temprorily empty it 
+
+          # To count the number of regions after move
+          new_row_after = self.numRegions()
+          self.grid[row][column] = 1 # Return the cell back 
+
+          # If the number of regions increase after move then its hinger
+          return new_row_after > new_row_before
     
-    def move_cost(self, r, c):
-          nbrs = self.neighbours(r, c)
+     # To count the number of hingers
+     def numHingers(self):
+          count = 0
+          # Iterate through grid
+          for row in range(5):
+               for column in range (5):
+                    # Check if it is hinger
+                    if self.is_hinger(row, column):
+                         count += 1
+          return count
+
+    # Calculate Move cost.
+    # Returns cost
+     def move_cost(self, row, column):
+          # Get neighbours
+          neighbours = self.neighbours(row, column)
           cost = 0
-          
-          for nr, nc in nbrs:
-               if self.grid[nr][nc] > 0:
-                    cost = cost+1
+          # For new row and column in neighbour cells
+          for new_row, new_column in neighbours:
+               # If move is valid
+               if self.grid[new_row][new_column] > 0:
+                    # Increment cost
+                    cost = cost + 1
           
           return cost
-    def move_bonus(self, r, c):
-          if self.is_hinger(r, c):
+
+     # Calculate move bonus
+     def move_bonus(self, row, column):
+          # If the cell is a hinger return bonus
+          if self.is_hinger(row, column):
                return 100
           else:
                return 0
      
-
-
+# Tester function to test State
 def tester():
-     sa = State([[1, 1, 0, 0, 1],
+     # Initialise board
+     board = State([[1, 1, 0, 0, 1],
                     [1, 1, 0, 0, 0],
                     [0, 0, 1, 1, 1],
                     [0, 0, 0, 1, 1],
                     [0, 0, 0, 0, 1]])
-     print(sa)
+     print(board)
 
-     print("neighbours for (0,0) are :", sa.neighbours(0, 0))
-     print("neighbours for (4,3) are :", sa.neighbours(4, 3))
-     print("regions in s1:", sa.numRegions())
-     print("the number of hingers in s1 is :", sa.numHingers())
-     print("successors of s1 :", len(list(sa.successors())))
-     print(sa)   # must be unchanged after successors
+     print("neighbours for (0,0) are :", board.neighbours(0, 0))
+     print("neighbours for (4,3) are :", board.neighbours(4, 3))
+     print("regions in s1:", board.numRegions())
+     print("the number of hingers in s1 is :", board.numHingers())
+     print("successors of s1 :", len(list(board.successors())))
+     print(board)   # must be unchanged after successors
 
-     # to test move on a separate copy, so sa is not changed
+     # To test move on a separate copy, so board is not changed
      s3 = State([[1, 1, 0, 0, 1],
                     [1, 1, 0, 0, 0],
                     [0, 0, 1, 1, 1],
@@ -149,7 +204,7 @@ def tester():
      print("cell M after move:", s3.grid[2][2])
      print("move M again:", s3.move('M'))
 
-     # to test on full and empty states
+     # To test on full and empty states
      full = State([[1, 1, 1, 1, 1],
                     [1, 1, 1, 1, 1],
                     [1, 1, 1, 1, 1],
@@ -164,5 +219,7 @@ def tester():
                     [0, 0, 0, 0, 0],
                     [0, 0, 0, 0, 0]])
      print("successors of empty state :", len(list(emp.successors())))
+
+# Call tester
 if __name__ == "__main__":
-        tester()
+     tester()
