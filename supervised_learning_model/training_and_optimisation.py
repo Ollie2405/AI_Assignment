@@ -1,10 +1,20 @@
-# ------------------------------------------------------------
-#Hinger Project
-#Coursework 001 for: CMP-7058A Artificial Intelligence
-# training_and_optimisation.py - Task 7: train, tune (5-fold CV), evaluate and
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Hinger Project
+Coursework 001 for: CMP-7058A Artificial Intelligence
+
+Includes Training & optimsation as well as evaluation for Task 2
+
+@author: D07 (100440269, 100429050, 100423557, and 100541060)
+@date:   21/10/2026
+"""
+
+'''
+# train, tune (5-fold CV), evaluate and
 # compare kNN (from scratch, knn.py), Decision Tree and Random Forest classifiers
 # on the 72 landmark features from Task 6
-# ------------------------------------------------------------
+'''
 
 from pathlib import Path
 import numpy as np
