@@ -427,7 +427,7 @@ class Agent:
             
         elif Mode == Mode.ALPHABETA:
             alphabeta_move = self.alphabeta(state, depth=4, alpha=-math.inf, beta=math.inf)
-            return alphabeta_move[1]
+            return alphabeta_move
         
         elif Mode == Mode.MCTS:
             MonteCarloSearch_move = self.MonteCarloSearch(state, 4)
@@ -435,7 +435,7 @@ class Agent:
         
         else:
             alphabeta_move = self.alphabeta(state, depth=4, alpha=-math.inf, beta=math.inf)
-            return alphabeta_move[1]
+            return alphabeta_move
         
     # Tester method to test the agent
     def tester(self):
