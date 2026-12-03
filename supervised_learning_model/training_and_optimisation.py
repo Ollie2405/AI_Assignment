@@ -28,6 +28,7 @@ from itertools import product
 import pickle                 
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+from sklearn.model_selection import train_test_split, StratifiedKFold, LeaveOneGroupOut
 
 BASE = Path(__file__).resolve().parent.parent                     # the AI_Assignment folder
 DATA_PATH = BASE / "data" / "landmarks" / "asl_landmarks_clean.csv"
@@ -234,5 +235,32 @@ def main():
     fig.savefig(FIG_DIR / "comparison.png", dpi=120)
     plt.close(fig)
     print("\nSaved charts to", FIG_DIR.relative_to(BASE))
+
+        # ---- Step 8: "new person" test: train on 3 people, test on the 4th (Leave-One-Person-Out) ----
+    # This estimates accuracy for someone the model has never seen, like a new player in Task 8.
+    candidates = {
+        "kNN (k=1)": lambda: KNN(k=1),
+        "kNN (k=5)": lambda: KNN(k=5),
+        "kNN (k=9)": lambda: KNN(k=9),
+        "Decision Tree": lambda: DecisionTreeClassifier(max_depth=int(dt_best["max_depth"]),
+                                                        min_samples_leaf=int(dt_best["min_samples_leaf"]),
+                                                        random_state=RANDOM_STATE),
+        "Random Forest": lambda: RandomForestClassifier(n_estimators=int(rf_best["n_estimators"]),
+                                                        max_depth=int(rf_best["max_depth"]),
+                                                        random_state=RANDOM_STATE),
+    }
+    people = [groups[test_idx][0] for _, test_idx in LeaveOneGroupOut().split(X, y, groups)]
+    print("\nNew-person test (macro F1 for each held-out person, then the mean):")
+    print(f"  {'held-out person':14s} " + "  ".join(str(p)[-4:] for p in people))
+    for name, make_model in candidates.items():
+        per_person = []
+        for train_idx, test_idx in LeaveOneGroupOut().split(X, y, groups):
+            model = make_model()
+            model.fit(X[train_idx], y[train_idx])
+            per_person.append(evaluate(y[test_idx], model.predict(X[test_idx]))["macro_f1"])
+        scores = "  ".join(f"{s:.2f}" for s in per_person)
+        print(f"  {name:14s} {scores}   mean {np.mean(per_person):.3f}")
+
+
 if __name__ == "__main__":
     main()
