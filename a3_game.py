@@ -13,6 +13,9 @@ Includes a Game class for Task 1
 from a1_state import State
 from a2_agent import Agent, Mode
 
+import time
+from pathlib import Path
+
 # Get cell
 def find_cell(state, letter):
     grid_size=5
@@ -34,6 +37,20 @@ def get_move(state, player, name):
     # Otherwise player is AI
     return player.next_move(state, player.mode)
 
+# Helper function to get the next match file
+def get_next_match_file(folder_name="match_history"):
+    # Create new folder
+    folder = Path(folder_name)
+    folder.mkdir(parents=True, exist_ok=True)
+    
+    # Count existing files in the folder
+    # Sum of files for file in folder if it is a file
+    match_count = sum(1 for file in folder.iterdir() if file.is_file())
+    
+    # Always returns a valid Path, starting at match_1.txt
+    return folder / f"match_{match_count + 1}.txt"
+
+
 # Runs the game, returns the names and scores
 def play(state, agentA, agentB):
     # List of players
@@ -53,12 +70,38 @@ def play(state, agentA, agentB):
     
     print(state)
     
+    # Total time taken per player
+    player_total_time=0
+    opponent_total_time=0
+    # Total move count per player
+    player_move_count=0
+    opponent_move_count=0
+    
+    # Create directory if it does not already exist
+    file_path = get_next_match_file()
+    
     #Alternate turns while there are counters on the board
     while any(cell > 0 for row in state.grid for cell in row):
         # The opponent
         # Get move and initiate it
         other = 1 - turn
+        
+        # Record time at beginning of move
+        start_time = time.time()
         move = get_move(state, players[turn], names[turn])
+        # Get time of when player finishes move
+        # Records in seconds
+        end_time = time.time()
+        
+        # Calculate total time
+        wait_time = end_time - start_time
+        # Configurable time limit
+        time_limit = 60
+        # When player enters move if it exceeds 60 seconds then the player forfeits
+        if wait_time >= time_limit:
+            print(f"{names[turn]} waited too long and forfeited the match. {names[other]} wins!")
+            return names[other], scores[other]
+            
         print(f"{names[turn]} plays {move}")
 
         # Playing 'Z' ends the game: that player loses
@@ -89,6 +132,28 @@ def play(state, agentA, agentB):
 
         print(state)
         print(f"cost {cost}, bonus {bonus} | {names[0]}: {scores[0]}  {names[1]}: {scores[1]}\n")
+        print(f"time taken: {wait_time:.2f}")
+        
+        move_time = wait_time
+        
+        # If statement to detect which players turn it is
+        # Increments move count and adds move time to total time
+        if names[turn] == names[0]:
+            player_total_time += move_time
+            player_move_count += 1
+            
+            print(f"total player time: {player_total_time:.2f}")
+            print(f"total player moves: {player_move_count:.2f}")
+            
+        elif names[turn] == names[1]:
+            opponent_total_time += move_time
+            opponent_move_count += 1
+            print(f"opponent total time: {opponent_total_time:.2f}")
+            print(f"opponent total moves: {opponent_move_count:.2f}")
+        
+        # Write player data to file including
+        # Their turn, their move, its cost and bonus points and total time taken.
+        writeToFile(file_path, state, move, move_time, cost, bonus, names[turn])
         
         # Switch player
         turn = other
@@ -102,6 +167,17 @@ def play(state, agentA, agentB):
     
     print(f"{names[winner]} wins with {scores[winner]} points!")
     return names[winner], scores[winner]
+
+# Helper function to write players history, initialise total moves made as 0 for the game
+def writeToFile(file_path, state, move, timeTaken, cost, bonus_points, player, game_move=0):        
+    # Writing in a for appending
+    with file_path.open(mode="a", encoding="utf-8") as file:
+        # Increment total game move counter
+        game_move+=1
+        # Write player statistics
+        file.write(f"\nPlayer: {player}")
+        file.write(f"\nMove: {game_move}")
+        file.write(f"\ncurrent state: \n{state}\nMade move: {move} for a cost of {cost} with a bonus of {bonus_points}, and took {timeTaken:.2f}")
 
 # Fixed player class
 class FixedPlayer:
@@ -135,7 +211,76 @@ def tester():
     result = play(s1_board(), FixedPlayer("Quitter", 'Z'), Agent("D07", Mode.ALPHABETA))
     print("Result:", result)
 
-# Run tester method
+# Function for a human player to play the game
+def playGame():
+    print("=== Welcome to Hinger! ===")
+
+    # Get the human player's name
+    name = input("Enter your name: ").strip()
+
+    if not name:
+        name = "Human"
+
+    # Choose who plays first
+    while True:
+        choice = input("Would you like to play first? (Y/N): ").strip().upper()
+
+        if choice in ["Y", "N"]:
+            break
+
+        print("Invalid choice. Please enter Y or N.")
+
+    # Create the AI player
+    ai = Agent("AI", Mode.ALPHABETA)
+
+    # Assign players depending on who goes first
+    if choice == "Y":
+        human = None
+        agentA = human
+        agentB = ai
+
+        print(f"\n{name} plays first!")
+    else:
+        agentA = ai
+        agentB = None
+
+        print("\nAI plays first!")
+
+    # Display the instructions
+    print("\n=== How to play ===")
+    print("The board contains cells A-Y.")
+    print("Enter the letter of a cell to make your move.")
+    print("You cannot select an empty cell.")
+    print("Enter Z to forfeit the game.")
+    print("The player with the highest score wins.")
+
+    # Start the game
+    result = play(s1_board(), agentA, agentB)
+
+    # Display the final result
+    print("\n=== Game Over ===")
+
+    if result is None:
+        print("The game ended in a draw!")
+    else:
+        winner, score = result
+
+        if winner == "AI":
+            print("The AI wins!")
+        else:
+            print(f"Congratulations, {name}! You win!")
+
+        print(f"Winning score: {score}")
+
+# Run methods
+# Game runs game with a human player
+# Tester runs the the test methods to ensure the game is playable.
 if __name__ == "__main__":
-    tester()
+    mode = input("Play game or initialise tester?")
+    if mode == "game".upper().strip():
+        playGame()
+    elif mode == "tester".upper().strip():
+        tester()
+    else:
+        tester()
 
