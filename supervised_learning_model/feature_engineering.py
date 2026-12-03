@@ -79,8 +79,11 @@ def prepare_features(raw_points):
     Convert raw MediaPipe landmarks for one hand, shape (21, 3),
     into the 72 model inputs: 60 normalised coordinates + 12 distances.
     """
-    # Import locally to keep this script usable as a standalone pipeline step.
-    from preprocess import normalise_landmarks
+    # Support both package imports and running this file as a standalone script.
+    if __package__:
+        from .preprocess import normalise_landmarks
+    else:
+        from preprocess import normalise_landmarks
 
     # Normalise landmarks
     points = normalise_landmarks(raw_points)
