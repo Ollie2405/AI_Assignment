@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Hinger Project
+# Coursework 001 for: CMP-7058A Artificial Intelligence
+# Includes MediaPipe hand-landmark extraction for Task 5
+# @author: D07 (100440269, 100429050, 100423557, and 100541060)
 """
 landmark_extraction.py - MediaPipe hand-landmark extraction for the CMP-7058A ASL dataset
 =======================================================================================
