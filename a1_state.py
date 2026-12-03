@@ -177,20 +177,20 @@ class State:
      
 # Tester function to test State
 def tester():
-     # Initialise board
-     board = State([[1, 1, 0, 0, 1],
+     # Initialise sa, the State s1 of Figure 1.1 (Task 1.8a)
+     sa = State([[1, 1, 0, 0, 1],
                     [1, 1, 0, 0, 0],
                     [0, 0, 1, 1, 1],
                     [0, 0, 0, 1, 1],
                     [0, 0, 0, 0, 1]])
-     print(board)
+     print(sa)
 
-     print("neighbours for (0,0) are :", board.neighbours(0, 0))
-     print("neighbours for (4,3) are :", board.neighbours(4, 3))
-     print("regions in s1:", board.numRegions())
-     print("the number of hingers in s1 is :", board.numHingers())
-     print("successors of s1 :", len(list(board.successors())))
-     print(board)   # must be unchanged after successors
+     print("neighbours for (0,0) are :", sa.neighbours(0, 0))
+     print("neighbours for (4,3) are :", sa.neighbours(4, 3))
+     print("regions in s1:", sa.numRegions())
+     print("the number of hingers in s1 is :", sa.numHingers())
+     print("successors of s1 :", len(list(sa.successors())))
+     print(sa)   # must be unchanged after successors
 
      # To test move on a separate copy, so board is not changed
      s3 = State([[1, 1, 0, 0, 1],
