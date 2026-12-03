@@ -98,9 +98,26 @@ python -m unittest discover -s tests -v
 
 `tests/test_hinger_game.py` (Part 1, standard library only), `tests/test_pipeline_task6_task7.py` (Tasks 6–7) and `tests/test_task8_advgame.py` (Task 8). Results: `docs/FINAL_TEST_REPORT.md`.
 
+The additional Task 7 study (section 7) has its own 53 tests in its folder; run them as a separate command:
+
+```
+python -m unittest discover -s task7_100541060 -v
+```
+
 ## 6. Documents
 
 * `docs/COMPLETION_AUDIT.md` – requirement-by-requirement status against the brief
 * `docs/FINAL_TEST_REPORT.md` – what was tested, how, and the results
 * `D07 Academic Poster.pptx` – poster (export to `D07.pdf` from PowerPoint: File > Save As > PDF)
 * `DO7 Presentation.pptx` – presentation slides
+
+## 7. Additional Task 7 study: four classifiers including SVM (100541060)
+
+`task7_100541060/knn.py` (k-NN from scratch, Python standard library only) and `task7_100541060/training_and_optimisation.py` train, tune (stratified 5-fold cross-validation on the same folds), compare and save k-NN, Decision Tree, Random Forest and SVM on the same Task 6 features (`data/landmarks/asl_landmarks_clean.csv`), and add a leave-one-signer-out check. Method, results and limitations: [task7_100541060/TRAINING_AND_OPTIMISATION.md](task7_100541060/TRAINING_AND_OPTIMISATION.md). It is kept in its own folder because the brief's file names `knn.py` and `training_and_optimisation.py` are also used by the group's Task 7 in `supervised_learning_model/`.
+
+```
+python task7_100541060/training_and_optimisation.py     # writes data/training_results/task7_100541060/ and models/task7_100541060/
+python -m unittest discover -s task7_100541060 -v       # its 53 tests
+```
+
+Its outputs are kept in their own folders so they never overwrite `models/*.pkl` or `data/training_results/` from step 6. In this study the tuned SVM (C = 1000, gamma = 0.001) has the highest CV macro F1 (0.959; test macro F1 0.970), ahead of the Random Forest (0.939; test 0.945). Task 8 (`a3_advGame.py`) uses `models/random_forest.pkl` by default.
