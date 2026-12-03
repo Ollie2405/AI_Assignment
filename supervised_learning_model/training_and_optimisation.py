@@ -16,13 +16,15 @@ from sklearn.ensemble import RandomForestClassifier
 from knn import KNN         
 from itertools import product         
 import pickle                 
-
+import matplotlib.pyplot as plt
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
 BASE = Path(__file__).resolve().parent.parent                     # the AI_Assignment folder
 DATA_PATH = BASE / "data" / "landmarks" / "asl_landmarks_clean.csv"
 NOT_FEATURES = ["filename", "student_id", "label", "label_id"]
 RANDOM_STATE = 42                                                 # same shuffle every run (reproducible)
 MODEL_DIR = BASE / "models"                                       # saved classifiers for Task 8
+FIG_DIR = BASE / "data" / "training_figures"                      # charts for the report and poster
 
 def load_data():
     """The clean table from Task 6 -> X (72 features), y (letters), groups (student IDs)."""
@@ -161,6 +163,66 @@ def main():
         test_scores = evaluate(y_test, test_predictions[name])
         print(f"  {name:14s} accuracy {test_scores['accuracy']:.3f}   macro F1 {test_scores['macro_f1']:.3f}")
 
+    # ---- Step 7a: confusion matrices on the test set (which letters get mixed up?) ----
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    letters = sorted(set(y))
+    for name, predictions in test_predictions.items():
+        matrix = confusion_matrix(y_test, predictions, labels=letters)
+        fig, ax = plt.subplots(figsize=(10, 9))
+        ConfusionMatrixDisplay(matrix, display_labels=letters).plot(ax=ax, colorbar=False, cmap="Blues")
+        ax.set_title(f"{name}: confusion matrix on the test set (rows = true letter)")
+        fig.tight_layout()
+        fig.savefig(FIG_DIR / f"confusion_{name.lower().replace(' ', '_')}.png", dpi=120)
+        plt.close(fig)
 
+    # List the mistakes of the best model as "true -> predicted"
+    best_name = "Random Forest"
+    mistakes = pd.Series([f"{true} -> {pred}" for true, pred in zip(y_test, test_predictions[best_name])
+                          if true != pred]).value_counts()
+    print(f"\nMistakes of {best_name} on the test set ({mistakes.sum()} of {len(y_test)}):")
+    print(mistakes.to_string())
+
+
+    # ---- Step 7b: tuning curves and the overall comparison chart ----
+    def tuning_plot(results, x, line, title, file_name):
+        fig, ax = plt.subplots(figsize=(7, 4))
+        for value, group in results.groupby(line):
+            ax.plot(group[x], group["macro_f1"], marker="o", label=f"{line} = {value}")
+        ax.set_xlabel(x)
+        ax.set_ylabel("macro F1 (5-fold CV)")
+        ax.set_title(title)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=4)
+        fig.tight_layout()
+        fig.savefig(FIG_DIR / file_name, dpi=120)
+        plt.close(fig)
+
+    tuning_plot(knn_results, "k", "metric", "kNN: effect of k and the distance metric", "tuning_knn.png")
+    tuning_plot(dt_results, "max_depth", "min_samples_leaf", "Decision Tree: effect of depth and leaf size",
+                "tuning_decision_tree.png")
+    tuning_plot(rf_results, "n_estimators", "max_depth", "Random Forest: effect of number of trees and depth",
+                "tuning_random_forest.png")
+
+    names = list(final_models)
+    baseline_f1 = [cross_validate(baselines[n], X_train, y_train)["macro_f1"][0] for n in names]
+    tuned_f1 = [knn_results["macro_f1"].max(), dt_results["macro_f1"].max(), rf_results["macro_f1"].max()]
+    train_f1 = [evaluate(y_train, final_models[n].predict(X_train))["macro_f1"] for n in names]
+    test_f1 = [evaluate(y_test, test_predictions[n])["macro_f1"] for n in names]
+
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    width = 0.2
+    positions = np.arange(len(names))
+    for i, (label, values) in enumerate([("baseline (CV)", baseline_f1), ("tuned (CV)", tuned_f1),
+                                         ("training set", train_f1), ("test set", test_f1)]):
+        bars = ax.bar(positions + (i - 1.5) * width, values, width, label=label)
+        ax.bar_label(bars, fmt="%.2f", fontsize=7)
+    ax.set_xticks(positions, names)
+    ax.set_ylabel("macro F1")
+    ax.set_ylim(0.6, 1.05)
+    ax.set_title("Classifier comparison: default vs tuned (5-fold CV), training and test")
+    ax.legend(loc="lower right")
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "comparison.png", dpi=120)
+    plt.close(fig)
+    print("\nSaved charts to", FIG_DIR.relative_to(BASE))
 if __name__ == "__main__":
     main()
