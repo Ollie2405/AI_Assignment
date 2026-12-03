@@ -50,7 +50,7 @@ python -m pip install "numpy<2" pandas scikit-learn matplotlib pillow mediapipe 
 ```
 
 On the lab PCs, use the `AI-CW` conda environment from Appendix A of the brief (MediaPipe with NumPy 1) and add `python -m pip install pandas scikit-learn pillow`.
-Tested with Python 3.12.16, NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, MediaPipe 0.10.21 and OpenCV 4.11 (the landmarks were extracted with MediaPipe 1.2.3 on Windows). The saved models in `models/` load with scikit-learn 1.9.1; with another version, re-run step 5 of Part 2.
+Tested with Python 3.12.16, NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, MediaPipe 0.10.21 and OpenCV 4.11 (the landmarks were extracted with MediaPipe 1.2.3 on Windows). The saved models in `models/` load with scikit-learn 1.9.1; with another version, re-run step 6 of Part 2 (and section 7 for `models/task7_100541060/`).
 
 ## 2. Part 1 – Hinger game (Tasks 1–3)
 
@@ -107,8 +107,9 @@ python -m unittest discover -s task7_100541060 -v
 ## 6. Documents
 
 * `docs/COMPLETION_AUDIT.md` – requirement-by-requirement status against the brief
-* `docs/FINAL_TEST_REPORT.md` – what was tested, how, and the results
-* `D07 Academic Poster.pptx` – poster (export to `D07.pdf` from PowerPoint: File > Save As > PDF)
+* `docs/FINAL_TEST_REPORT.md` – what was tested, how, and the results (113 automated tests)
+* `docs/SUBMISSION_CHECKLIST.md` – what to submit on Blackboard and the steps left before submitting
+* `D07 Academic Poster.pptx` – poster; `D07.pdf` – the poster exported from PowerPoint for submission
 * `DO7 Presentation.pptx` – presentation slides
 
 ## 7. Additional Task 7 study: four classifiers including SVM (100541060)

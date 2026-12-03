@@ -103,7 +103,7 @@ Statuses: COMPLETE AND VERIFIED · IMPLEMENTED BUT NOT VERIFIED · PARTIALLY COM
 
 # Update after the completion work (03/12/2026)
 
-Work done on branch `completion-100541060` (separate worktree `AI_Assignment_completion`, based on `origin/main` `e5d2dc4`). Evidence: `docs/FINAL_TEST_REPORT.md` (60 automated tests + scripted checks).
+Work done on branch `completion-100541060` (separate worktree `AI_Assignment_completion`, based on `origin/main` `e5d2dc4`). Evidence: `docs/FINAL_TEST_REPORT.md` (113 automated tests: 60 in `tests/` + 53 in `task7_100541060/`, plus scripted checks).
 
 ## Final status
 
@@ -120,12 +120,13 @@ Work done on branch `completion-100541060` (separate worktree `AI_Assignment_com
 | Task 7 (a)–(f) | COMPLETE AND VERIFIED | saved models reproduce RF 0.9469 / 0.9454; no leakage |
 | Task 7 (g) visuals | COMPLETE AND VERIFIED | `training_and_optimisation.py` now saves 9 figures + 9 tables in `data/training_results/` |
 | Task 7 (h) comparison | COMPLETE AND VERIFIED | best chosen by CV (RF 0.939 ± 0.012), written to `data/training_results/summary.md` |
+| Task 7 additional study (100541060) | COMPLETE AND VERIFIED | `task7_100541060/`: kNN from scratch, DT, RF and SVM, same Task 6 features and 5-fold CV; SVM best (CV 0.959, test 0.970); outputs in `data/training_results/task7_100541060/` and `models/task7_100541060/`; 53 tests |
 | Task 8 `a3_advGame.py` | COMPLETE AND VERIFIED (live camera not tested) | model loaded once, `get_move()` from image file or camera snapshot, same MediaPipe + `prepare_features()`, letter → move, integrated with `a3_game.play()`; 17 tests; 196/207 held-out photos correct end to end |
-| Task 9 poster | PARTIALLY COMPLETE | content complete (Method corrected, Results, Conclusions, References, Figures 2–3, stock image removed, 363 words); **PDF export `D07.pdf` to be done in PowerPoint** |
+| Task 9 poster | COMPLETE AND VERIFIED | content complete (Method corrected, Results, Conclusions, References, Figures 2–3, stock image removed); 271 body words (≤ 450); exported as `D07.pdf` (1 page A1, 0.28 MB) |
 | Presentation slides | IMPLEMENTED BUT NOT VERIFIED | all 13 slides filled with the current pipeline and results (old pixel-preprocessing slides replaced); to be rehearsed by the group |
 | README | COMPLETE AND VERIFIED | set-up, run order, demo, tests; commands checked |
 | Headers in every `.py` | COMPLETE AND VERIFIED | 15/15 files; headers added to `landmark_extraction.py` and `ASL_photos/prepare_images.py`; wrong task labels corrected |
-| `D07_code.zip` | NOT STARTED | build at submission (see checklist) |
+| `D07_code.zip` | NOT STARTED | build at submission (see `docs/SUBMISSION_CHECKLIST.md`) |
 
 ## Who did what
 
@@ -134,11 +135,6 @@ From the Git history of `origin/main` (Git user names) and this branch:
 * Tasks 1–5, the Task 6 pipeline, the Task 7 classifiers and models, the MCTS agent and the poster's Overview/Method: group members (`Ollie2405` repository; commits by Doaa Abulatifa, gmj26zzu, Retro468, Mohd Atif). Task 6 was split into `clean.py` / `preprocess.py` / `feature_engineering.py` by gmj26zzu and corrected by Doaa Abulatifa; Task 7 (`supervised_learning_model/knn.py`, `training_and_optimisation.py`, `models/`) is by Doaa Abulatifa; MCTS by gmj26zzu.
 * Completion work on this branch (100541060, with AI assistance): the audit; `a3_advGame.py` (Task 8); the Agent API changes; the MCTS fixes; the Task 3b features; the Task 7(g)/(h) outputs added to the existing training script; the headers; the tests; the poster Results/Conclusions/figures and Method correction; the slide content; the README instructions; this report.
 
-## Submission checklist (brief: Deliverables)
+## Submission checklist
 
-- [ ] Export the poster from PowerPoint as **`D07.pdf`** (File > Save As > PDF) and check it is ≤ 10 MB and readable at A1.
-- [ ] Check the live camera on the demo PC: `python a3_advGame.py` → RETURN → sign → SPACE.
-- [ ] Build **`D07_code.zip`** with all `.py` files, `README.md` and the extracted feature data. First delete any `__pycache__` folders (Git ignores them, a zip would not), then in PowerShell from the project folder:
-      `Compress-Archive -Path *.py, README.md, hand_landmarker.task, supervised_learning_model, tests, models, ASL_photos\prepare_images.py, docs\poster\make_poster_figure.py, data\landmarks\asl_landmarks.csv, data\landmarks\asl_landmarks_clean.csv -DestinationPath D07_code.zip`
-- [ ] Submit the collected data (`ASL_photos/dataset`), the presentation slides (`DO7 Presentation.pptx` – the file name uses the letter O) and the poster PDF on Blackboard; GitHub link optional.
-- [ ] Every group member can explain their part at the inspection (week 12).
+Moved to `docs/SUBMISSION_CHECKLIST.md`.

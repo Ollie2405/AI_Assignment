@@ -1,6 +1,7 @@
 # Final test report – CMP-7058A, Group D07
 
 Branch `completion-100541060` (based on `origin/main` `e5d2dc4`), tested 03/12/2026 by 100541060 with AI assistance.
+Re-tested after the Task 7 study (100541060, `task7_100541060/`, cherry-picked from `6eb728d`) was integrated: **113 automated tests, all passing** (60 in `tests/` + 53 in `task7_100541060/`).
 Every result below was produced by running the command shown; nothing is copied from commit messages.
 
 ## Environments
@@ -8,6 +9,7 @@ Every result below was produced by running the command shown; nothing is copied 
 | Where | Python | Libraries | Used for |
 |---|---|---|---|
 | A. Sandbox on the project PC (Linux VM, files in `AI_Assignment_completion`) | 3.12.16 and 3.10.12 | NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, MediaPipe 0.10.21, OpenCV 4.11 (headless) | all tests and scripts, except the two long runs below |
+| C. Windows 11 project PC, final integrated branch | 3.12.10 | NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, MediaPipe 0.10.21, OpenCV 4.11.0 (headless), Pillow 13.0.0 | final run of both suites (tests 1a–1c), module testers and the poster PDF export (test 30) |
 | B. Cloud workspace (same library versions) | 3.12.3 | NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2 | the full Task 7 training run (≈ 4–5 min) and the MCTS tournament, which exceed the 3-minute limit per command in A |
 
 ## Results
@@ -15,6 +17,9 @@ Every result below was produced by running the command shown; nothing is copied 
 | # | Test | What was tested | Command | Expected | Actual | Result |
 |---|---|---|---|---|---|---|
 | 1 | Full automated suite | all 60 tests in `tests/` (Part 1, Tasks 6–7, Task 8) | `python -m unittest discover -s tests -v` (A, 3.12) | all pass | `Ran 60 tests in 82.8s – OK` | PASS |
+| 1a | Integration suite, final branch | the same 60 tests after the Task 7 study was added: Hinger/Agent/MCTS 31, Tasks 6–7 pipeline 12, Task 8 17 | `python -m unittest discover -s tests -v` (C) | all pass | `Ran 60 tests in 213.3s – OK`, none skipped | PASS |
+| 1b | Task 7 study suite | 53 tests of `task7_100541060/`: kNN from scratch (standard library only), metrics, tuning, saving/loading, SVM/RF/DT/kNN pipeline, Task 6 `prepare_features()` feeds the saved model | `python -m unittest discover -s task7_100541060 -v` (C) | all pass | `Ran 53 tests in 51.2s – OK`, none skipped | PASS |
+| 1c | **Total** | 1a + 1b, run as two commands (both folders contain a `knn.py`, so they are run in separate processes) | – | 113 pass | **113 / 113 passed** | PASS |
 | 2 | Part 1 suite on Python 3.10 | State, Agent, MCTS, game, extra features | `python -m unittest discover -s tests -p "test_hinger*.py"` (A, 3.10) | all pass | `Ran 31 tests – OK` | PASS |
 | 3 | Module testers | `tester()` of a1/a2/a3 run only when executed | `python a1_state.py`, `python a2_agent.py`, `python a3_game.py` (A, 3.10 and 3.12) | exit 0 | exit 0 for all six runs | PASS |
 | 4 | Task 1 rules | Figure 1.1: `str(s1)`, s1 = 2 regions, s3 = 3 regions, M hinger in s2, costs/bonuses of moves Y (2, 0) and M (3, 100), legal/illegal `move()`, successors leave the state unchanged | suite #1 (`TestState`) | as in the brief | as expected | PASS |
@@ -39,13 +44,15 @@ Every result below was produced by running the command shown; nothing is copied 
 | 23 | Task 8 interaction | camera unavailable → retry; missing file → retry; `r` → read again; RETURN → play; scripted images; human second | scripted input to `python a3_advGame.py` + suite #1 | game continues, correct moves | as expected | PASS |
 | 24 | Task 8 camera code | snapshot, BGR→RGB, mirror option, camera not opened / frame not read | suite #1 with a simulated camera | recognised / clear error | as expected | PASS |
 | 25 | Task 8 errors | missing model; a file that is not a model; wrong feature count; blank image; non-image file | CLI + suite #1 | clear message, no crash | `ERROR: Classifier not found …` (exit 1), `ValueError`, `RecognitionError` | PASS |
-| 26 | Headers | group number and all four IDs in every `.py` file | header check script (A) | all files | 15/15 files (headers added to `landmark_extraction.py` and `ASL_photos/prepare_images.py`) | PASS |
+| 26 | Headers | group number and all four IDs in every `.py` file | header check script (A) | all files | 18/18 tracked `.py` files on the final branch (headers added to `landmark_extraction.py` and `ASL_photos/prepare_images.py`) | PASS |
 | 27 | Poster | file validity, placeholders, word count, layout | `validate.py --original`, text extraction, LibreOffice render | valid, ≤ 450 words, no overflow | validation passed; no placeholder text; 363 words in total (271 in the four sections); render checked | PASS |
 | 28 | Presentation | file validity, layout | `validate.py --original`, render | valid, no overflow | validation passed; 13 slides rendered | PASS |
 | 29 | Live camera | real webcam, window, SPACE/ENTER | `python a3_advGame.py` on the PC | – | **not tested**: the sandbox has no camera or display | NOT TESTED |
-| 30 | Poster PDF | `D07.pdf`, ≤ 10 MB | PowerPoint: File > Save As > PDF | – | to be exported in PowerPoint (the poster font is not available in the test renderer) | TO DO |
+| 30 | Poster PDF | `D07.pdf`, ≤ 10 MB | PowerPoint 16 (Save As PDF, poster opened read-only) (C) | 1 page, A1, ≤ 10 MB | 1 page, 84.1 × 59.4 cm, 0.28 MB, both figures embedded, render checked; 271 body words | PASS |
 
 ## Remaining limitations
+
+* **Poster PDF font (test 30):** the poster's font is not installed on PC C, so PowerPoint substituted a sans-serif font in `D07.pdf`. Layout and text are unchanged; re-export on a PC with the font if the exact typeface matters.
 
 * **Live camera (test 29)** must be checked on the PC before the demonstration: `python a3_advGame.py`, press RETURN, show a sign, press SPACE. Use `--camera-index 1` or `--flip-camera` if needed.
 * **Task 6 byte-for-byte:** with pandas 3.0.6 the CSVs are written with the shortest float format (e.g. `0.4941569566726684` instead of `0.49415695667266846`); the values are identical, but the files differ as text. The committed files were left unchanged.
