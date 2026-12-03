@@ -28,7 +28,18 @@ def find_cell(state, letter):
     
     # Otherwise return none  
     return None
-
+# Show the letter of each non-empty cell, so a human knows what to type
+def print_letters(state):
+    grid_size = 5
+    for row in range(grid_size):
+        line = []
+        for column in range(grid_size):
+            # Empty cell -> show "." because it cannot be played
+            if state.grid[row][column] == 0:
+                line.append(".")
+            else:
+                line.append(state.ref[row][column])
+        print(" ".join(line))
 # Get move
 def get_move(state, player, name):
     # If player is human
@@ -79,13 +90,19 @@ def play(state, agentA, agentB):
     
     # Create directory if it does not already exist
     file_path = get_next_match_file()
+        # Counts all moves in this game (both players)
+    game_move = 0
     
     #Alternate turns while there are counters on the board
     while any(cell > 0 for row in state.grid for cell in row):
         # The opponent
         # Get move and initiate it
         other = 1 - turn
-        
+
+        # If this player is human, show which letters can be played
+        if players[turn] is None:
+           print_letters(state)
+
         # Record time at beginning of move
         start_time = time.time()
         move = get_move(state, players[turn], names[turn])
@@ -149,11 +166,12 @@ def play(state, agentA, agentB):
             opponent_total_time += move_time
             opponent_move_count += 1
             print(f"opponent total time: {opponent_total_time:.2f}")
-            print(f"opponent total moves: {opponent_move_count:.2f}")
+            print(f"opponent total moves: {opponent_move_count:}")
         
         # Write player data to file including
         # Their turn, their move, its cost and bonus points and total time taken.
-        writeToFile(file_path, state, move, move_time, cost, bonus, names[turn])
+        game_move += 1
+        writeToFile(file_path, state, move, move_time, cost, bonus, names[turn], game_move)
         
         # Switch player
         turn = other
@@ -172,12 +190,11 @@ def play(state, agentA, agentB):
 def writeToFile(file_path, state, move, timeTaken, cost, bonus_points, player, game_move=0):        
     # Writing in a for appending
     with file_path.open(mode="a", encoding="utf-8") as file:
-        # Increment total game move counter
-        game_move+=1
+
         # Write player statistics
         file.write(f"\nPlayer: {player}")
         file.write(f"\nMove: {game_move}")
-        file.write(f"\ncurrent state: \n{state}\nMade move: {move} for a cost of {cost} with a bonus of {bonus_points}, and took {timeTaken:.2f}")
+        file.write(f"\nboard after move: \n{state}\nMade move: {move} for a cost of {cost} with a bonus of {bonus_points}, and took {timeTaken:.2f}")
 
 # Fixed player class
 class FixedPlayer:
@@ -276,8 +293,8 @@ def playGame():
 # Game runs game with a human player
 # Tester runs the the test methods to ensure the game is playable.
 if __name__ == "__main__":
-    mode = input("Play game or initialise tester?")
-    if mode == "game".upper().strip():
+    mode = input("type game to Play game or initialise tester?").lower()
+    if mode == "game".strip():
         playGame()
     elif mode == "tester".upper().strip():
         tester()
