@@ -34,3 +34,73 @@ a player's final score is calculated as: Final Score = 100 + (total bonuses)−(
 - The player who plays ‘Z’ loses the game immediately. Otherwise, once all counters have been removed from the board, the game ends and the player with the higher score wins the game. 
 - If both players have the same score, the game is declared a draw.
 - Z is forfeit => not a move on the board
+
+---
+
+# How to run the project (CMP-7058A, Group D07)
+
+Run every command from the project folder (the folder that contains this README). All paths in the code are relative to the project folder.
+
+## 1. Set up the environment (Python 3.12)
+
+```
+python -m venv .venv
+.venv\Scripts\activate                     (Windows; on macOS/Linux: source .venv/bin/activate)
+python -m pip install "numpy<2" pandas scikit-learn matplotlib pillow mediapipe opencv-python
+```
+
+On the lab PCs, use the `AI-CW` conda environment from Appendix A of the brief (MediaPipe with NumPy 1) and add `python -m pip install pandas scikit-learn pillow`.
+Tested with Python 3.12.16, NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, MediaPipe 0.10.21 and OpenCV 4.11 (the landmarks were extracted with MediaPipe 1.2.3 on Windows). The saved models in `models/` load with scikit-learn 1.9.1; with another version, re-run step 5 of Part 2.
+
+## 2. Part 1 – Hinger game (Tasks 1–3)
+
+```
+python a1_state.py                 # Task 1 tester (State)
+python a2_agent.py                 # Task 2 tester (minimax, alpha-beta, Monte Carlo Tree Search)
+python a3_game.py                  # Task 3 tester, incl. the extra features (3b)
+python a3_game.py --replay game.json   # replay a saved game move by move
+```
+
+`Agent()` defaults to the name `D07` and the best strategy (alpha-beta); `agent.modes` is `['minimax', 'alphabeta', 'mcts']`.
+`play(state, agentA, agentB, time_limit=None, history_file=None)`: a player given as `None` is a human. The optional `time_limit` (seconds per move) and `history_file` (JSON) are the Task 3b extra features; the move count and the time used by each player are always shown.
+
+## 3. Part 2 – ASL recognition (Tasks 4–8), in this order
+
+| Step | Task | Command | Output |
+|---|---|---|---|
+| 1 | 4 | photos already in `ASL_photos/dataset/A..Z/` (1,043 images, 256 × 256) | – |
+| 2 | 5 | `python landmark_extraction.py --input ASL_photos/dataset` | `data/landmarks/asl_landmarks.csv` |
+| 3 | 6 | `python supervised_learning_model/clean.py` | `asl_landmarks_step1.csv` |
+| 4 | 6 | `python supervised_learning_model/preprocess.py` | `asl_landmarks_preprocessed.csv` |
+| 5 | 6 | `python supervised_learning_model/feature_engineering.py` | `asl_landmarks_clean.csv` (1,034 × 72 features) |
+| 6 | 7 | `python supervised_learning_model/training_and_optimisation.py` | `models/*.pkl`, `data/training_results/` (about 4–5 minutes) |
+| 7 | 8 | `python a3_advGame.py` | the hand-sign game |
+
+Step 6 with `--no-save-models` re-creates the tables and figures in `data/training_results/` without overwriting the saved models. `data/training_results/summary.md` explains the optimisation and why the Random Forest is the best classifier.
+
+## 4. Task 8 – playing with hand signs (demonstration)
+
+```
+python a3_advGame.py                                   # you (hand signs) v the D07 agent
+python a3_advGame.py --images ASL_photos/dataset/M/100423557_M_1.jpg ASL_photos/dataset/Z/100429050_Z_5.jpg
+python a3_advGame.py --recognise ASL_photos/dataset/M  # recognise images only
+python a3_advGame.py --tester                          # two short scripted games
+python a3_advGame.py --help                            # opponent, camera, time limit, history, model ...
+```
+
+On your turn, type the file name of a photo, or press RETURN to open the camera: show the sign and press SPACE or ENTER to take the photo (ESC cancels). The recognised letter and its effect are shown before you confirm. Letters A–Y are board cells, Z ends the game (the player who plays Z loses). Use `--camera-index 1` for a second camera, `--no-preview` to take the photo by pressing RETURN in the console, and `--flip-camera` if your camera mirrors the image.
+
+## 5. Tests
+
+```
+python -m unittest discover -s tests -v
+```
+
+`tests/test_hinger_game.py` (Part 1, standard library only), `tests/test_pipeline_task6_task7.py` (Tasks 6–7) and `tests/test_task8_advgame.py` (Task 8). Results: `docs/FINAL_TEST_REPORT.md`.
+
+## 6. Documents
+
+* `docs/COMPLETION_AUDIT.md` – requirement-by-requirement status against the brief
+* `docs/FINAL_TEST_REPORT.md` – what was tested, how, and the results
+* `D07 Academic Poster.pptx` – poster (export to `D07.pdf` from PowerPoint: File > Save As > PDF)
+* `DO7 Presentation.pptx` – presentation slides
