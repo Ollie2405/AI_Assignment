@@ -5,3 +5,5 @@ ASL_photos/raw/
 ASL_photos/cropped/
 *.zip
 .venv/
+# Match logs created every time the game runs
+match_history/
