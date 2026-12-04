@@ -4,7 +4,7 @@
 Hinger Project
 Coursework 001 for: CMP-7058A Artificial Intelligence
 
-Includes data cleaning for Task 2
+Includes data cleaning for Task 6
 
 @author: D07 (100440269, 100429050, 100423557, and 100541060)
 @date:   21/10/2026
@@ -12,7 +12,7 @@ Includes data cleaning for Task 2
 
 """
 Load the raw MediaPipe landmark table and remove failed detections and
-duplicate landmark rows. Produces asl_landmarks_clean.csv.
+duplicate landmark rows. Produces asl_landmarks_step1.csv (input of preprocess.py).
 """
 
 from pathlib import Path
