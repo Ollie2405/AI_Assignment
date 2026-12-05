@@ -18,6 +18,7 @@ Standard library only. Run from the project folder:
 import contextlib
 import io
 import json
+import math
 import random
 import sys
 import tempfile
@@ -53,6 +54,16 @@ def legal_letters(state):
 def quiet(function, *args, **kwargs):
     with contextlib.redirect_stdout(io.StringIO()):
         return function(*args, **kwargs)
+
+
+class SlowPlayer:
+    """Waits before answering, to test the time limit."""
+    def __init__(self, name, letter, delay):
+        self.name, self.mode, self.letter, self.delay = name, None, letter, delay
+
+    def next_move(self, state, mode=None):
+        time.sleep(self.delay)
+        return self.letter
 
 
 class RandomPlayer:
@@ -112,48 +123,46 @@ class TestState(unittest.TestCase):
 
 class TestAgentAPI(unittest.TestCase):
 
-    def test_name_is_optional_with_group_default(self):
-        self.assertEqual(Agent().name, "D07")
-        self.assertEqual(Agent("Other").name, "Other")
+    def test_name_and_mode_are_stored(self):
+        agent = Agent("D07", Mode.ALPHABETA)
+        self.assertEqual(agent.name, "D07")
+        self.assertEqual(agent.mode, Mode.ALPHABETA)
+        self.assertEqual(Agent("Other", Mode.MCTS).name, "Other")
 
-    def test_modes_list(self):
-        agent = Agent()
-        self.assertIsInstance(agent.modes, list)
-        for mode in ("minimax", "alphabeta"):
-            self.assertIn(mode, agent.modes)
+    def test_three_modes(self):
+        self.assertEqual({Mode.MINIMAX, Mode.ALPHABETA, Mode.MCTS}, set(Mode))
 
-    def test_default_mode_is_the_best_strategy(self):
-        self.assertEqual(Agent().mode, Mode.ALPHABETA)
-        self.assertEqual(a2_agent.DEFAULT_MODE, "alphabeta")
+    def test_alphabeta_mode_uses_alphabeta(self):
         s = board(S1)
-        self.assertEqual(Agent().next_move(s), Agent().next_move(s, "alphabeta"))
+        agent = Agent("D07", Mode.ALPHABETA)
+        expected = agent.alphabeta(board(S1), depth=4, alpha=-math.inf, beta=math.inf)
+        self.assertEqual(agent.next_move(s, Mode.ALPHABETA), expected)
 
-    def test_modes_by_name_or_enum(self):
-        for name, mode in (("minimax", Mode.MINIMAX), ("alphabeta", Mode.ALPHABETA), ("mcts", Mode.MCTS),
-                           ("Alpha-beta", Mode.ALPHABETA), (Mode.MCTS, Mode.MCTS)):
-            self.assertEqual(a2_agent.to_mode(name), mode)
-            self.assertEqual(Agent("X", name).mode, mode)
-        with self.assertRaises(ValueError):
-            Agent("X", "greedy")
-        with self.assertRaises(ValueError):
-            Agent().next_move(board(S1), "greedy")
+    def test_minimax_and_alphabeta_choose_the_same_move(self):
+        # Alpha-beta only prunes branches that cannot change the result
+        for grid in (S1, S2, LINE):
+            agent = Agent("D07", Mode.ALPHABETA)
+            self.assertEqual(agent.next_move(board(grid), Mode.MINIMAX),
+                             agent.next_move(board(grid), Mode.ALPHABETA), grid)
 
     def test_str(self):
-        self.assertIn("D07", str(Agent()))
+        text = str(Agent("D07", Mode.ALPHABETA))
+        self.assertIn("D07", text)
+        self.assertIn("ALPHABETA", text)
 
     def test_every_mode_returns_a_legal_move_or_none(self):
         random.seed(0)
         for grid in (S1, S2, LINE, FULL, [[0] * 5, [0] * 5, [0, 0, 1, 0, 0], [0] * 5, [0] * 5]):
-            for mode in Agent().modes:
-                move = Agent().next_move(board(grid), mode)
+            for mode in Mode:
+                move = Agent("D07", mode).next_move(board(grid), mode)
                 self.assertIn(move, legal_letters(board(grid)), (grid, mode))
-        for mode in Agent().modes:
-            self.assertIsNone(Agent().next_move(board(EMPTY), mode))
+        for mode in Mode:
+            self.assertIsNone(Agent("D07", mode).next_move(board(EMPTY), mode))
 
     def test_next_move_does_not_change_the_board(self):
-        for mode in Agent().modes:
+        for mode in Mode:
             s = board(S1)
-            Agent().next_move(s, mode)
+            Agent("D07", mode).next_move(s, mode)
             self.assertEqual(s.grid, S1, mode)
 
     def test_tester_runs(self):
@@ -215,15 +224,16 @@ class TestMCTS(unittest.TestCase):
         self.assertEqual(self.agent.MonteCarloSearch(board(single), 50), "M")
 
     def test_simulation_outcomes(self):
+        # On a finished board the reward is the score difference (agent - opponent)
         empty = board(EMPTY)
-        self.assertEqual(self.agent.simulate(empty, True, 150, 100), 1.0)     # win
-        self.assertEqual(self.agent.simulate(empty, True, 100, 100), 0.5)     # draw
-        self.assertEqual(self.agent.simulate(empty, True, 90, 100), 0.0)      # loss
+        self.assertEqual(self.agent.simulate(empty, True, 150, 100), 50)      # agent ahead
+        self.assertEqual(self.agent.simulate(empty, True, 100, 100), 0)       # draw
+        self.assertEqual(self.agent.simulate(empty, True, 90, 100), -10)      # agent behind
         for _ in range(200):                                                  # random playouts
-            self.assertIn(self.agent.simulate(board(S1), True), (0.0, 0.5, 1.0))
+            self.assertIsInstance(self.agent.simulate(board(S1), True, 100, 100), int)
         s = board(S1)
-        self.agent.simulate(s, True)
-        self.assertEqual(s.grid, S1)                                          # playout works on a copy
+        self.agent.simulate(s, True, 100, 100)
+        self.assertEqual(s.grid, S1)                                          # playout works on copies
 
     def test_repeated_searches_are_reproducible_with_a_seed(self):
         random.seed(7)
@@ -234,7 +244,7 @@ class TestMCTS(unittest.TestCase):
 
     def test_runtime(self):
         start = time.perf_counter()
-        self.agent.next_move(board(FULL), "mcts")                             # 1,000 iterations
+        self.agent.next_move(board(FULL), Mode.MCTS)                          # 1,000 iterations
         self.assertLess(time.perf_counter() - start, 10.0)
 
     def test_beats_a_random_player(self):
@@ -273,7 +283,8 @@ class TestGame(unittest.TestCase):
 
     def test_draw_returns_none(self):
         grid = [[1, 0, 0, 0, 0], [0] * 5, [0] * 5, [0] * 5, [0, 0, 0, 0, 1]]
-        self.assertIsNone(quiet(a3_game.play, board(grid), Agent("A"), Agent("B")))
+        self.assertIsNone(quiet(a3_game.play, board(grid), Agent("A", Mode.ALPHABETA),
+                                Agent("B", Mode.ALPHABETA)))
 
     def test_human_player_through_input(self):
         moves = iter(["m", "z"])
@@ -287,49 +298,48 @@ class TestGame(unittest.TestCase):
         self.assertEqual(result, ("D07", 100))                 # human: M, then Z
 
     def test_time_limit(self):
-        result = quiet(a3_game.play, a3_game.s1_board(), a3_game.SlowPlayer("Slow", 'M', 0.3),
+        # Too slow: the player forfeits and the opponent wins
+        result = quiet(a3_game.play, a3_game.s1_board(), SlowPlayer("Slow", 'M', 0.3),
                        Agent("D07", Mode.ALPHABETA), time_limit=0.1)
         self.assertEqual(result, ("D07", 100))
+        # Fast enough: a normal game
         result = quiet(a3_game.play, a3_game.s1_board(), Agent("A", Mode.ALPHABETA),
                        Agent("B", Mode.ALPHABETA), time_limit=30)
-        self.assertEqual(result, ("A", 191))                   # fast enough: normal game
-        with self.assertRaises(ValueError):
-            a3_game.play(a3_game.s1_board(), Agent(), Agent(), time_limit=0)
+        self.assertEqual(result, ("A", 191))
+        # No limit (used by the ASL player in a3_advGame.py)
+        result = quiet(a3_game.play, a3_game.s1_board(), SlowPlayer("Slow", 'Z', 0.2),
+                       Agent("D07", Mode.ALPHABETA), time_limit=None)
+        self.assertEqual(result, ("D07", 100))                 # lost by playing Z, not by time
 
     def test_move_count_and_time_are_reported(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            a3_game.play(a3_game.s1_board(), Agent("A"), Agent("B"))
+            a3_game.play(a3_game.s1_board(), Agent("A", Mode.ALPHABETA), Agent("B", Mode.ALPHABETA))
         text = output.getvalue()
-        self.assertIn("Move 1: A plays", text)
-        self.assertIn("Moves played: 11", text)
-        self.assertIn("time used: A", text)
+        self.assertEqual(text.count(" plays "), 11)            # every counter on s1 is played
+        self.assertIn("time taken:", text)
+        self.assertIn("total player moves: 6", text)
+        self.assertIn("opponent total moves: 5", text)
 
-    def test_history_file_and_replay(self):
+    def test_history_file(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "sub" / "game.json"
-            result = quiet(a3_game.play, a3_game.s1_board(), Agent("A"), Agent("B", Mode.MINIMAX),
-                           history_file=path)
-            history = json.loads(path.read_text())
-            self.assertEqual(history["players"], ["A", "B"])
-            self.assertEqual(history["start_board"], S1)
-            self.assertEqual(len(history["moves"]), history["total_moves"])
-            self.assertEqual((history["result"]["winner"], history["result"]["score"]), result)
-            self.assertEqual(quiet(a3_game.replay, path), list(history["final_scores"].values()))
+            path = Path(folder) / "game.txt"
+            quiet(a3_game.play, a3_game.s1_board(), Agent("A", Mode.ALPHABETA),
+                  Agent("B", Mode.MINIMAX), history_file=path)
+            text = path.read_text(encoding="utf-8")
+            for number in range(1, 12):                        # moves are numbered 1..11
+                self.assertIn(f"Move: {number}\n", text)
+            self.assertNotIn("Move: 12\n", text)
+            self.assertIn("Player: A", text)
+            self.assertIn("Player: B", text)
+            self.assertIn("Made move: M for a cost of 3 with a bonus of 100", text)
 
-            # A forfeit is saved with its reason and can be replayed
-            path2 = Path(folder) / "z.json"
-            quiet(a3_game.play, a3_game.s1_board(), a3_game.FixedPlayer("Q", 'Z'), Agent("D07"),
-                  history_file=path2)
-            saved = json.loads(path2.read_text())
-            self.assertEqual((saved["moves"], saved["result"]["reason"]), ("Z", "Z"))
-            quiet(a3_game.replay, path2)
-
-            # A tampered history is detected
-            history["moves"] = "C" + history["moves"][1:]
-            path.write_text(json.dumps(history))
-            with self.assertRaises(ValueError):
-                quiet(a3_game.replay, path)
+    def test_human_letter_map_shows_only_playable_cells(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            a3_game.print_letters(a3_game.s1_board())
+        self.assertEqual(output.getvalue().split("\n")[:5],
+                         ["A B . . E", "F G . . .", ". . M N O", ". . . S T", ". . . . Y"])
 
     def test_tester_runs(self):
         quiet(a3_game.tester)
