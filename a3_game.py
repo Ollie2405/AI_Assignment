@@ -68,7 +68,7 @@ def get_next_match_file(folder_name="match_history"):
 # Runs the game, returns the names and scores
 # time_limit: seconds allowed per move (None = no limit, e.g. for the ASL player)
 # human_name: name shown for a human player (player given as None)
-def play(state, agentA, agentB, time_limit=60, human_name=None):
+def play(state, agentA, agentB, time_limit=60, human_name=None, history_file=None):
     # List of players
     players = [agentA, agentB]
 
@@ -93,8 +93,9 @@ def play(state, agentA, agentB, time_limit=60, human_name=None):
     player_move_count = 0
     opponent_move_count = 0
 
-    # Create directory if it does not already exist
-    file_path = get_next_match_file()
+    
+    # history_file: save this game to a chosen file 
+    file_path = Path(history_file) if history_file else get_next_match_file()
 
     # Counts all moves in this game (both players)
     game_move = 0
