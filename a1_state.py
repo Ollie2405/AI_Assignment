@@ -94,7 +94,7 @@ class State:
                     if self.ref[row][column] == tile:
                          # If it is valid return true
                          if self.grid[row][column] > 0:
-                              # Set the tile to 0 / played tile
+                              # remove one counter/ played tile
                               self.grid[row][column] -= 1
                               return True
                          return False
