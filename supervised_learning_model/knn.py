@@ -7,7 +7,7 @@ Coursework 001 for: CMP-7058A Artificial Intelligence
 Includes K-Nearest Neighbours classifier for Task 7
 
 @author: D07 (100440269, 100429050, 100423557, and 100541060)
-@date:   21/10/2026
+@date:   06/12/2026
 """
 
 import math

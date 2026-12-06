@@ -12,6 +12,7 @@ Experiment: compares Minimax, Alpha-beta and MCTS
 Run from the project folder:  python compare_search.py
 
 @author: D07 (100440269, 100429050, 100423557, and 100541060)
+@date:   06/12/2026
 """
 
 import math

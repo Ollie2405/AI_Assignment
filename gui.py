@@ -8,6 +8,9 @@ and a3_advGame.py; this file provides the event-driven desktop interface.
 
 Run from the project root with the project's virtual environment active:
     python gui.py
+
+@author: D07 (100440269, 100429050, 100423557, and 100541060)
+@date:   06/12/2026
 """
 
 from __future__ import annotations

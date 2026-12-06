@@ -7,7 +7,7 @@ Coursework 001 for: CMP-7058A Artificial Intelligence
 Tests for Part 1: State (Task 1), Agent incl. MCTS (Task 2) and the game with its extra features (Task 3)
 
 @author: D07 (100440269, 100429050, 100423557, and 100541060)
-@date:   03/12/2026
+@date:   06/12/2026
 """
 
 """

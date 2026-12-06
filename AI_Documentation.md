@@ -2,18 +2,19 @@
 
 Each group member lists the AI tools they used, what for, and what they did with the output.
 
+## Oliver Crisp (100423557)
 | Prompt | Date used | Summary response | Action taken by user |
 |---|---|---|---|
-| How can I access the model file path in `a3_advGame.py`? | 2026-12-02 | Provided code to build the model path relative to the script using `Path`. | Used AI-generated code to access the model file path in `a3_advGame.py`. |
+| How can I access the model file path in `a3_advGame.py`? I tried using os libary and it did not work | 2026-12-02 | Provided code to build the model path relative to the script using `Path`. | used the suggested code fix the problem to accessing the model file path in `a3_advGame.py`. |
 | Is there a way to flip the image in opencv ? | 2026-12-03 | Suggested using cv2.flip to mirror the input of the camera. | Implemented suggestion.|
-## Doaa Abulatifa (100423557)
+## Doaa Abulatifa (100440269)
 
 | Tool | What AI was used for | What I did with it |
 |---|---|---|
 | Claude (Anthropic) | Explaining concepts while I revised: BFS and regions, hingers, Minimax, Alpha-beta, MCTS, MediaPipe, normalisation, feature engineering, cross-validation | Used the explanations to understand and present the code |
 | Claude | Finding and fixing bugs: MCTS (root expanded only one child, 4 iterations in the game, tree moves' cost/bonus ignored), `a3_game.py` (move numbering, `match_history` path, letter map, `history_file`, `save_history`) | Reviewed each change, ran the testers and the game |
 | Claude | Writing `compare_search.py` and updating `tests/test_hinger_game.py` to the current code | Ran them on my computer and checked the results |
-| Claude | Figures for the slides, the second version of the poster, and tidying the repository and README | Checked every number against our own results |
+
 
 All AI output was reviewed, tested and understood by me before submission.
 

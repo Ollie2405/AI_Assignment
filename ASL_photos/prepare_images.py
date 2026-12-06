@@ -7,6 +7,7 @@ Coursework 001 for: CMP-7058A Artificial Intelligence
 Includes image preparation (resize to 256 x 256, naming) for Task 4
 
 @author: D07 (100440269, 100429050, 100423557, and 100541060)
+@date:   06/12/2026
 """
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -20,13 +21,13 @@ LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 for letter in LETTERS:
     folder = SOURCE / letter
     if not folder.exists():
-        print(f"⚠️  Missing folder: {folder}")
+        print(f" Missing folder: {folder}")
         continue
 
     photos = sorted(p for p in folder.iterdir()
                     if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if len(photos) != 10:
-        print(f"⚠️  {letter}: found {len(photos)} photos, expected 10")
+        print(f"  {letter}: found {len(photos)} photos, expected 10")
 
     out_dir = TARGET / letter
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -49,4 +50,4 @@ for letter in LETTERS:
         new_name = f"{STUDENT_ID}_{letter}_{number}.jpg"
         img.save(out_dir / new_name, quality=95)
 
-    print(f"✅ {letter}: {len(photos)} photos saved")
+    print(f" {letter}: {len(photos)} photos saved")
