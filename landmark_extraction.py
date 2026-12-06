@@ -11,7 +11,7 @@ landmark_extraction.py - MediaPipe hand-landmark extraction for the CMP-7058A AS
 UEA CMP-7058A Artificial Intelligence, group D07.
 
 Reads every image in the A-Z folders of the processed dataset (default
-``data/ASL_PROCESSED``), runs the Google MediaPipe **Hand Landmarker** on it and
+``ASL_photos/dataset``), runs the Google MediaPipe **Hand Landmarker** on it and
 writes one row per image containing the 21 hand landmarks as 63 numbers
 (x, y, z for each landmark). Images are only ever read, never modified.
 
@@ -48,7 +48,7 @@ Outputs (default ``data/landmarks``):
 
 Usage (from the repository root, with the Python environment you already use):
     python landmark_extraction.py
-    python landmark_extraction.py --input data/ASL_PROCESSED --output data/landmarks
+    python landmark_extraction.py --input ASL_photos/dataset --output data/landmarks
     python landmark_extraction.py --help
 
 Use from other modules:
@@ -749,8 +749,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     script_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(
         description="Extract 21 MediaPipe hand landmarks (63 features) from the ASL A-Z dataset.")
-    parser.add_argument("--input", default=str(script_dir / "data" / "ASL_PROCESSED"),
-                        help="dataset folder containing A-Z (default: data/ASL_PROCESSED next to this script)")
+    parser.add_argument("--input", default=str(script_dir / "ASL_photos" / "dataset"),
+                        help="dataset folder containing A-Z (default: ASL_photos/dataset next to this script)")
     parser.add_argument("--output", default=str(script_dir / "data" / "landmarks"),
                         help="output folder (default: data/landmarks next to this script)")
     parser.add_argument("--model", help=f"path to {MODEL_FILENAME} (searched for automatically if omitted)")

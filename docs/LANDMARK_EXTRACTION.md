@@ -2,7 +2,7 @@
 
 CMP-7058A Artificial Intelligence – group D07 – student 100541060
 
-Extracts the 21 MediaPipe hand landmarks from every image in `data/ASL_PROCESSED/A … Z` and writes **63 features per image** (x, y, z of each landmark) with the ASL letter as the label. The images are only read, never changed.
+Extracts the 21 MediaPipe hand landmarks from every image in `ASL_photos/dataset/A … Z` and writes **63 features per image** (x, y, z of each landmark) with the ASL letter as the label. The images are only read, never changed.
 
 ## 1. Installation
 
@@ -37,7 +37,7 @@ Options:
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--input` | `data/ASL_PROCESSED` | dataset folder containing A–Z |
+| `--input` | `ASL_photos/dataset` | dataset folder containing A–Z |
 | `--output` | `data/landmarks` | where the results go |
 | `--model` | searched | path to `hand_landmarker.task` |
 | `--layout` | `interleaved` | `interleaved` = x0,y0,z0,…,x20,y20,z20 · `grouped` = x0…x20, y0…y20, z0…z20 |
@@ -135,4 +135,4 @@ feature_cols = [c for c in df.columns if c[0] in "xyz" and c[1:].isdigit()]   # 
    python -c "from landmark_extraction import load_landmarks as L; X,y,_=L('data/landmarks/asl_landmarks.csv'); print(X.shape, sorted(set(y)))"
    ```
 6. **Reproducible:** run the script again and compare `Get-FileHash data\landmarks\asl_landmarks.csv` before and after. The hash should be identical.
-7. **Originals untouched:** the script never writes inside `data/ASL_PROCESSED`. `git status` should show no changes there.
+7. **Originals untouched:** the script never writes inside `ASL_photos/dataset`. `git status` should show no changes there.

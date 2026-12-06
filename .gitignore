@@ -7,3 +7,7 @@ ASL_photos/cropped/
 .venv/
 # Match logs created every time the game runs
 match_history/
+# Editor settings, PowerPoint lock files, GUI match logs
+.vscode/
+~$*
+game_history/

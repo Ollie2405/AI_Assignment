@@ -451,7 +451,7 @@ def parse_args(argv=None):
                         help="no camera window: press RETURN in the console to take the photo")
     parser.add_argument("--no-confirm", action="store_true", help="play a recognised sign without asking")
     parser.add_argument("--time-limit", type=float, help="seconds allowed per move (Task 3b; default: none)")
-    parser.add_argument("--history", help="save the game to this JSON file (replay: python a3_game.py --replay FILE)")
+    parser.add_argument("--history", help="save the moves of this game to a text file")
     parser.add_argument("--tester", action="store_true", help="run the built-in tester and exit")
     return parser.parse_args(argv)
 

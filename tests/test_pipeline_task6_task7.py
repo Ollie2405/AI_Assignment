@@ -145,7 +145,7 @@ class TestTask7(unittest.TestCase):
             accuracy, macro_f1 = accuracy_score(y_test, prediction), f1_score(y_test, prediction, average="macro")
             self.assertAlmostEqual(accuracy, comparison.loc[row, "test_accuracy"], places=9)
             # The Decision Tree saved in models/ was trained on another machine; retraining it with
-            # scikit-learn 1.9.1 changes 5 of 207 test predictions (same accuracy) - see FINAL_TEST_REPORT.md
+            # scikit-learn 1.9.1 changes 5 of 207 test predictions (same accuracy)
             self.assertAlmostEqual(macro_f1, comparison.loc[row, "test_macro_f1"],
                                    places=9 if name != "decision_tree" else 2)
         self.assertAlmostEqual(comparison.loc["Random Forest", "test_macro_f1"], 0.9454, places=4)

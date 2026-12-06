@@ -13,6 +13,7 @@ Includes a Game class for Task 1
 from a1_state import State
 from a2_agent import Agent, Mode
 
+import json
 import time
 from pathlib import Path
 
@@ -96,6 +97,7 @@ def play(state, agentA, agentB, time_limit=60, human_name=None, history_file=Non
     
     # history_file: save this game to a chosen file 
     file_path = Path(history_file) if history_file else get_next_match_file()
+    file_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Counts all moves in this game (both players)
     game_move = 0
@@ -199,6 +201,14 @@ def writeToFile(file_path, state, move, timeTaken, cost, bonus_points, player, g
         file.write(f"\nboard after move: \n{state}\nMade move: {move} for a cost of {cost} with a bonus of {bonus_points}, and took {timeTaken:.2f}")
         # Empty line between moves
         file.write("\n")
+
+# Helper used by gui.py: save a match history (a dictionary) as a JSON file
+def save_history(history, path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(history, file, indent=2, default=str)
+    return path
 
 # Fixed player class
 class FixedPlayer:

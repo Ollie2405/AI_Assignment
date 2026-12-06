@@ -1,47 +1,46 @@
-# Hinger
+# Hinger with Sign Language – Group D07
 
-## Board State and Legal Moves
-- 5x5 board
-- Top left (0,0)
-- Each cell is empty or active
-- Actives contains one counter
-- Cells are defined as adjacent if max | (0,1) (0,2) => max{|0-0|,|1-2|}=1
-- Any direction including diagonal
+CMP-7058A Artificial Intelligence, University of East Anglia
+Doaa Abulatifa, Oliver Crisp, Matthew Chittock, Arif Mohammed (student IDs 100440269, 100429050, 100423557, 100541060)
 
-## The Omega Region
+* **Part 1** – the Hinger board game and an AI agent (Minimax, Alpha-beta and, as an extension, Monte Carlo Tree Search).
+* **Part 2** – recognising the 26 American Sign Language (ASL) letters from hand photos with MediaPipe and supervised learning, and using them to play Hinger.
 
-- Active region is a connected set of active cells
-- Denoted by omega region
-connected by active cells
-- All active cells adjacent to any cell are included
-
-
-## The Hinger Cell
-
-Hinger is a counter that when removed breaks up an omega region
-- hinger is a special active cell
-only one counter and when a move is made the cell becomes empty and number of active regions increase by one or more
-
-## Rules
-
-- In Hinger, a single legitimate move consists of removing one counter from an active cell. Each board position is associated with a unique letter from ‘A’ to ‘Y’, representing the corresponding move.
-- The game is played by two players who take turns removing one counter from the board until a player declare the end of the game or all counters are removed.
-- The cost of a move is the number of active cells adjacent to (i,j).
-he bonus awarded for a move on cell (i,j) is 100 points if the cell (i,j) is a hinger at the time the move is made; otherwise, the bonus is 0
-points.
-- Each player is assigned 100 points at the start, every move deducts points
-a player's final score is calculated as: Final Score = 100 + (total bonuses)−(total costs).
-- The player who plays ‘Z’ loses the game immediately. Otherwise, once all counters have been removed from the board, the game ends and the player with the higher score wins the game. 
-- If both players have the same score, the game is declared a draw.
-- Z is forfeit => not a move on the board
+Run every command from this folder. All paths in the code are relative to it.
 
 ---
 
-# How to run the project (CMP-7058A, Group D07)
+## Project structure
 
-Run every command from the project folder (the folder that contains this README). All paths in the code are relative to the project folder.
+| Path | What it is | Task |
+|---|---|---|
+| `a1_state.py` | `State`: board, neighbours, regions (BFS), hingers, moves, successors, cost and bonus | 1 |
+| `a2_agent.py` | `Agent`: Minimax, Alpha-beta, Monte Carlo Tree Search | 2 |
+| `a3_game.py` | `play()`: game loop, scores, winner/draw, illegal moves, Z; time limit, move history, human player | 3 |
+| `compare_search.py` | Experiment: Minimax vs Alpha-beta vs MCTS (states searched, time, matches) | 2–3 |
+| `ASL_photos/dataset/A..Z/` | **Collected data**: 1,043 photos, 256 × 256, `{ID}_{letter}_{n}.jpg` | 4 |
+| `ASL_photos/prepare_images.py` | Pads and resizes our photos to 256 × 256 | 4 |
+| `ASL_photos/unseen_test_photos/` | Extra webcam photos (not in the dataset) to try the game | 8 |
+| `landmark_extraction.py` | MediaPipe Hand Landmarker: 21 landmarks (x, y, z) per photo | 5 |
+| `hand_landmarker.task` | MediaPipe model file used by Tasks 5 and 8 | 5, 8 |
+| `supervised_learning_model/clean.py` | Removes photos with no hand detected | 6 |
+| `supervised_learning_model/preprocess.py` | Normalisation (wrist + hand size) and outlier removal | 6 |
+| `supervised_learning_model/feature_engineering.py` | 12 fingertip distances → final 72 features | 6 |
+| `supervised_learning_model/knn.py` | k-NN written from scratch (standard library only) | 7 |
+| `supervised_learning_model/training_and_optimisation.py` | Trains, tunes and compares k-NN, Decision Tree, Random Forest | 7 |
+| `data/landmarks/` | `asl_landmarks.csv` (raw landmarks) → … → `asl_landmarks_clean.csv` (**final features**), plus visualisations | 5–6 |
+| `data/preprocessing_figures/`, `data/training_results/` | Figures and result tables | 6–7 |
+| `models/` | Saved classifiers (`random_forest.pkl` is used by the game) | 7 |
+| `a3_advGame.py` | Play Hinger with hand signs (photo or camera) | 8 |
+| `gui.py` | Optional desktop interface for the game (Tkinter) | 8 |
+| `tests/` | Automated tests for Parts 1 and 2 | – |
+| `docs/LANDMARK_EXTRACTION.md` | How the landmark extraction (Task 5) works and how to run it | 5 |
+| `D07 Presentation.pptx`, `D07 Academic Poster.pptx`, `D07.pdf` | Slides, poster (PowerPoint) and poster PDF | 9 |
+| `AI_Documentation.md` | How we used AI tools | – |
 
-## 1. Set up the environment (Python 3.12)
+---
+
+## 1. Set up (Python 3.12)
 
 ```
 python -m venv .venv
@@ -49,76 +48,57 @@ python -m venv .venv
 python -m pip install "numpy<2" pandas scikit-learn matplotlib pillow mediapipe opencv-python
 ```
 
-On the lab PCs, use the `AI-CW` conda environment from Appendix A of the brief (MediaPipe with NumPy 1) and add `python -m pip install pandas scikit-learn pillow`.
-Tested with Python 3.12.16, NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.9.1, matplotlib 3.11.2, MediaPipe 0.10.21 and OpenCV 4.11 (the landmarks were extracted with MediaPipe 1.2.3 on Windows). The saved models in `models/` load with scikit-learn 1.9.1; with another version, re-run step 6 of Part 2 (and section 7 for `models/task7_100541060/`).
+On the lab PCs, use the `AI-CW` conda environment from Appendix A of the brief and add `python -m pip install pandas scikit-learn pillow`.
+The saved models in `models/` were made with scikit-learn 1.9.1. With another version, re-run step 6 of Part 2.
 
-## 2. Part 1 – Hinger game (Tasks 1–3)
+## 2. Part 1 – Hinger (Tasks 1–3)
 
 ```
-python a1_state.py                 # Task 1 tester (State)
-python a2_agent.py                 # Task 2 tester (minimax, alpha-beta, Monte Carlo Tree Search)
-python a3_game.py                  # Task 3 tester, incl. the extra features (3b)
-python a3_game.py --replay game.json   # replay a saved game move by move
+python a1_state.py        # Task 1 tester: regions, hingers, moves, successors on State s1
+python a2_agent.py        # Task 2 tester: move chosen by Alpha-beta, Minimax and MCTS
+python a3_game.py         # type "tester" (AI v AI, illegal move, Z) or "game" (you v the AI)
+python compare_search.py  # experiment: Minimax v Alpha-beta v MCTS
 ```
 
-`Agent()` defaults to the name `D07` and the best strategy (alpha-beta); `agent.modes` is `['minimax', 'alphabeta', 'mcts']`.
-`play(state, agentA, agentB, time_limit=None, history_file=None)`: a player given as `None` is a human. The optional `time_limit` (seconds per move) and `history_file` (JSON) are the Task 3b extra features; the move count and the time used by each player are always shown.
+* `Agent(name, mode)` with `mode` = `Mode.MINIMAX`, `Mode.ALPHABETA` or `Mode.MCTS`. Minimax and Alpha-beta search 4 moves ahead; MCTS runs 1,000 iterations.
+* `play(state, agentA, agentB, time_limit=60, human_name=None, history_file=None)` – a player given as `None` is a human. `time_limit=None` removes the time limit. Each game's moves are saved in `match_history/` (or in `history_file`).
 
-## 3. Part 2 – ASL recognition (Tasks 4–8), in this order
+## 3. Part 2 – ASL recognition (Tasks 4–7), in this order
 
 | Step | Task | Command | Output |
 |---|---|---|---|
-| 1 | 4 | photos already in `ASL_photos/dataset/A..Z/` (1,043 images, 256 × 256) | – |
-| 2 | 5 | `python landmark_extraction.py --input ASL_photos/dataset` | `data/landmarks/asl_landmarks.csv` |
-| 3 | 6 | `python supervised_learning_model/clean.py` | `asl_landmarks_step1.csv` |
-| 4 | 6 | `python supervised_learning_model/preprocess.py` | `asl_landmarks_preprocessed.csv` |
+| 1 | 4 | photos already in `ASL_photos/dataset/A..Z/` | – |
+| 2 | 5 | `python landmark_extraction.py` | `data/landmarks/asl_landmarks.csv` (1,043 rows) |
+| 3 | 6 | `python supervised_learning_model/clean.py` | `asl_landmarks_step1.csv` (1,037) |
+| 4 | 6 | `python supervised_learning_model/preprocess.py` | `asl_landmarks_preprocessed.csv` (1,034) |
 | 5 | 6 | `python supervised_learning_model/feature_engineering.py` | `asl_landmarks_clean.csv` (1,034 × 72 features) |
 | 6 | 7 | `python supervised_learning_model/training_and_optimisation.py` | `models/*.pkl`, `data/training_results/` (about 4–5 minutes) |
-| 7 | 8 | `python a3_advGame.py` | the hand-sign game |
 
-Step 6 with `--no-save-models` re-creates the tables and figures in `data/training_results/` without overwriting the saved models. `data/training_results/summary.md` explains the optimisation and why the Random Forest is the best classifier.
+`data/training_results/summary.md` explains the tuning and why the Random Forest is the best classifier (CV macro F1 0.939, test accuracy 0.947).
+Step 6 with `--no-save-models` re-creates the tables and figures without overwriting the saved models.
 
-## 4. Task 8 – playing with hand signs (demonstration)
+## 4. Task 8 – playing with hand signs
 
 ```
 python a3_advGame.py                                   # you (hand signs) v the D07 agent
-python a3_advGame.py --images ASL_photos/dataset/M/100423557_M_1.jpg ASL_photos/dataset/Z/100429050_Z_5.jpg
-python a3_advGame.py --recognise ASL_photos/dataset/M  # recognise images only
+python a3_advGame.py --images ASL_photos/dataset/M/100423557_M_1.jpg ASL_photos/dataset/Y/100423557_Y_1.jpg --no-confirm --no-preview
+python a3_advGame.py --recognise ASL_photos/unseen_test_photos   # recognise photos only
 python a3_advGame.py --tester                          # two short scripted games
-python a3_advGame.py --help                            # opponent, camera, time limit, history, model ...
+python a3_advGame.py --help                            # opponent, board, camera, time limit, history ...
+python gui.py                                          # optional desktop interface
 ```
 
-On your turn, type the file name of a photo, or press RETURN to open the camera: show the sign and press SPACE or ENTER to take the photo (ESC cancels). The recognised letter and its effect are shown before you confirm. Letters A–Y are board cells, Z ends the game (the player who plays Z loses). Use `--camera-index 1` for a second camera, `--no-preview` to take the photo by pressing RETURN in the console, and `--flip-camera` if your camera mirrors the image.
+On your turn, type the file name of a photo, or press RETURN to open the camera: show the sign and press SPACE or ENTER (ESC cancels). Letters A–Y are board cells; Z ends the game (the player who plays Z loses).
+Camera tips: `--camera-index 1` chooses another camera (on a Mac, an iPhone can take camera 0 through Continuity Camera); `--flip-camera` mirrors the image.
 
 ## 5. Tests
 
 ```
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests              # Part 1, Tasks 6–7 and Task 8 (about 1 minute)
 ```
 
-`tests/test_hinger_game.py` (Part 1, standard library only), `tests/test_pipeline_task6_task7.py` (Tasks 6–7) and `tests/test_task8_advgame.py` (Task 8). Results: `docs/FINAL_TEST_REPORT.md`.
+The Task 8 tests include an end-to-end check: the 207 raw test photos go through the game's own pipeline and give the same accuracy as in training (0.947), with the features matching for all 207 images.
 
-The additional Task 7 study (section 7) has its own 53 tests in its folder; run them as a separate command:
+## 6. Use of AI tools
 
-```
-python -m unittest discover -s task7_100541060 -v
-```
-
-## 6. Documents
-
-* `docs/COMPLETION_AUDIT.md` – requirement-by-requirement status against the brief
-* `docs/FINAL_TEST_REPORT.md` – what was tested, how, and the results (113 automated tests)
-* `docs/SUBMISSION_CHECKLIST.md` – what to submit on Blackboard and the steps left before submitting
-* `D07 Academic Poster.pptx` – poster; `D07.pdf` – the poster exported from PowerPoint for submission
-* `DO7 Presentation.pptx` – presentation slides
-
-## 7. Additional Task 7 study: four classifiers including SVM (100541060)
-
-`task7_100541060/knn.py` (k-NN from scratch, Python standard library only) and `task7_100541060/training_and_optimisation.py` train, tune (stratified 5-fold cross-validation on the same folds), compare and save k-NN, Decision Tree, Random Forest and SVM on the same Task 6 features (`data/landmarks/asl_landmarks_clean.csv`), and add a leave-one-signer-out check. Method, results and limitations: [task7_100541060/TRAINING_AND_OPTIMISATION.md](task7_100541060/TRAINING_AND_OPTIMISATION.md). It is kept in its own folder because the brief's file names `knn.py` and `training_and_optimisation.py` are also used by the group's Task 7 in `supervised_learning_model/`.
-
-```
-python task7_100541060/training_and_optimisation.py     # writes data/training_results/task7_100541060/ and models/task7_100541060/
-python -m unittest discover -s task7_100541060 -v       # its 53 tests
-```
-
-Its outputs are kept in their own folders so they never overwrite `models/*.pkl` or `data/training_results/` from step 6. In this study the tuned SVM (C = 1000, gamma = 0.001) has the highest CV macro F1 (0.959; test macro F1 0.970), ahead of the Random Forest (0.939; test 0.945). Task 8 (`a3_advGame.py`) uses `models/random_forest.pkl` by default.
+See `AI_Documentation.md`.
