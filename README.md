@@ -110,7 +110,12 @@ The Task 8 tests include an end-to-end check: the 207 raw test photos go through
  - TKinter
  - Path
 
-## 6. Use of AI tools
+## 7. How to Run the game
+
+Main Game - to run the game you will run the `gui.py` in order to interact with a graphical interface
+Terminal Based Game - run `a3_advGame.py` to interact with a terminal style version of the game 
+
+## 8. Use of AI tools
 
 See `AI_Documentation.md`.
 
