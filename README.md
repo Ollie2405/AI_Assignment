@@ -99,6 +99,18 @@ python -m unittest discover -s tests              # Part 1, Tasks 6–7 and Task
 
 The Task 8 tests include an end-to-end check: the 207 raw test photos go through the game's own pipeline and give the same accuracy as in training (0.947), with the features matching for all 207 images.
 
+## 6. Libreries Used
+
+ - NumPy
+ - MediaPipe
+ - Sckit-Learn
+ - OpenCV
+ - Pillow
+ - Pickle
+ - TKinter
+ - Path
+
 ## 6. Use of AI tools
 
 See `AI_Documentation.md`.
+
